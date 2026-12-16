@@ -160,21 +160,35 @@ public class HomeCutsceneController : MonoBehaviour
     // ── Departure snapshot — lets an in-conversation "Home" button abandon the conversation ──
     private static Checkpoint _departureSnapshot;
     private static List<string> _departureItems;
+    // Phone state lives in PlayerPrefs, outside StatsManager. Without it, abandoning a conversation
+    // un-sent its messages in the stats but left them in the thread, so replaying sent them twice.
+    private static readonly string[] _departurePrefKeys = { "messages", "lastReadMessages", "characterLocations" };
+    private static string[] _departurePrefs;
 
     private static void TakeDepartureSnapshot()
     {
         _departureSnapshot = new Checkpoint(StatsManager.boolean_stats, StatsManager.numbered_stats, StatsManager.string_stats);
         _departureItems    = new List<string>(StatsManager.items);
+        _departurePrefs    = System.Array.ConvertAll(_departurePrefKeys, k => PlayerPrefs.GetString(k, ""));
     }
 
     // Restores stats to how they were when the player left Home. Returns false if no snapshot exists.
-    public static bool RestoreDepartureSnapshot()
+    // restoreCharacterPins: the simulator passes false, so a conversation that dead-ends isn't
+    // routed to again on every later visit.
+    public static bool RestoreDepartureSnapshot(bool restoreCharacterPins = true)
     {
         if (_departureSnapshot == null) return false;
         StatsManager.boolean_stats  = new Dictionary<string, bool>(_departureSnapshot.booleanStats);
         StatsManager.numbered_stats = new Dictionary<string, float>(_departureSnapshot.numberedStats);
         StatsManager.string_stats   = new Dictionary<string, string>(_departureSnapshot.stringStats);
         StatsManager.items          = new List<string>(_departureItems);
+        for (int i = 0; i < _departurePrefKeys.Length; i++)
+        {
+            if (!restoreCharacterPins && _departurePrefKeys[i] == "characterLocations") continue;
+            if (_departurePrefs[i] == "") PlayerPrefs.DeleteKey(_departurePrefKeys[i]);
+            else PlayerPrefs.SetString(_departurePrefKeys[i], _departurePrefs[i]);
+        }
+        PlayerPrefs.Save();
         WriteCheckpoint();
         return true;
     }

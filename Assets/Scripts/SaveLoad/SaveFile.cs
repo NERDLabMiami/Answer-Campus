@@ -109,12 +109,14 @@ namespace VNEngine
 
             //<< MODIFY THIS SECTION TO LOAD THINGS SPECIFIC TO YOUR GAME >>//
 
+            PlayerPrefs.DeleteKey("messages"); // a save with none must not inherit this session's
             if (!string.IsNullOrEmpty(saved_messages))
                 PlayerPrefs.SetString("messages", saved_messages);
             if (!string.IsNullOrEmpty(saved_character_locations))
                 PlayerPrefs.SetString("characterLocations", saved_character_locations);
             if (!string.IsNullOrEmpty(saved_lockable_locations))
                 PlayerPrefs.SetString("lockableLocationNames", saved_lockable_locations);
+            PlayerPrefs.DeleteKey("lastReadMessages"); // a save with none must not inherit this session's
             if (!string.IsNullOrEmpty(saved_last_read_messages))
                 PlayerPrefs.SetString("lastReadMessages", saved_last_read_messages);
             PlayerPrefs.Save();

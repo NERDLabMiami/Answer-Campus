@@ -16109,6 +16109,7 @@ GameObject:
   - component: {fileID: 5503109443099568012}
   - component: {fileID: 3990090818897777812}
   - component: {fileID: 6641803669189815020}
+  - component: {fileID: 4471920385566120937}
   m_Layer: 5
   m_Name: Phone
   m_TagString: Untagged
@@ -16241,6 +16242,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+--- !u!114 &4471920385566120937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5908263983302407921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cf2cc2b9008242589588f09ca44f41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConversationPhoneIndicator
+  phoneButtonAnimator: {fileID: 6641803669189815020}
 --- !u!95 &6641803669189815020
 Animator:
   serializedVersion: 7

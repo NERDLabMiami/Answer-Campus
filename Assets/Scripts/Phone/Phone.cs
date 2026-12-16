@@ -50,6 +50,8 @@ public class Phone : MonoBehaviour
     // of only on the object's first-ever Start().
     void OnEnable()
     {
+        // Covers new contacts and agenda events; messages track their own read state.
+        StatsManager.Set_Boolean_Stat(PhoneIndicator.NewActivityStat, false);
         RefreshNotificationBadge();
         switch (_currentTab)
         {
@@ -141,8 +143,7 @@ public class Phone : MonoBehaviour
     // ---- Notifications ----
     public void RefreshNotificationBadge()
     {
-        var threads = PhoneDataService.GetMessageThreads();
-        bool hasNew = threads.Count > 0;
+        bool hasNew = TextThreads.AnyNeedAttention();
         if (anim != null)
             anim.SetTrigger(hasNew ? "notification" : "default"); // your existing triggers
     }

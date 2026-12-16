@@ -15,8 +15,6 @@ namespace VNEngine
 
         public override void Run_Node()
         {
-            int currentWeek = Mathf.RoundToInt(StatsManager.Get_Numbered_Stat("Week"));
-
             // A `location` by itself is just an optional navigation target for a quick
             // reply (TextThreadPanel navigates there on accept) - it says nothing about
             // timing. Only `locationForTimingOnly` means this location represents a real
@@ -66,26 +64,17 @@ namespace VNEngine
             // mutate (they only edit separately-deserialized copies from GetAll()).
             string sentKey = $"MsgSent|{textMessage.from}|{textMessage.location}|{textMessage.body}";
 
-            if (!StatsManager.Get_Boolean_Stat(sentKey))
+            // Every phone badge is worked out from the stored messages (TextThreads), so there is
+            // no separate notification flag to set here.
+            if (string.IsNullOrWhiteSpace(textMessage.body))
             {
-                List<TextMessage> messages = PlayerPrefsExtra.GetList<TextMessage>("messages", new List<TextMessage>());
-
-                var stored = JsonUtility.FromJson<TextMessage>(JsonUtility.ToJson(textMessage));
-                stored.unixTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                Debug.LogWarning($"[NodeMessage] '{name}' has no message text - nothing sent.", this);
+            }
+            else if (!StatsManager.Get_Boolean_Stat(sentKey))
+            {
                 Debug.Log("New Text Message From : " + textMessage.from);
-                messages.Add(stored);
-                PlayerPrefsExtra.SetList("messages", messages);
+                TextThreads.Deliver(textMessage);
                 StatsManager.Set_Boolean_Stat(sentKey, true);
-
-                // Don't flag a notification for a message the player can't see yet -
-                // the Phone hides threads from senders who aren't contacts (see
-                // TextThreads.GetThread/FriendsView.Render). It'll surface on its
-                // own, with no missed notification needed, once they're added via
-                // NodeContact.
-                int effectiveUnlockWeek = textMessage.unlockWeek;
-                if (Friend.IsFriend(textMessage.from) &&
-                    (effectiveUnlockWeek <= 0 || currentWeek >= effectiveUnlockWeek))
-                    StatsManager.Set_Boolean_Stat("PhoneHasNewActivity", true);
             }
             else
             {

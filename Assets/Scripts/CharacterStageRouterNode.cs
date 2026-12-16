@@ -156,7 +156,7 @@ public override void Run_Node()
             if (removed > 0)
                 Debug.Log($"[LocationRouter] Cleared invite for {loc.character} @ {currentSceneName} after routing.");
 
-            TextThreads.ClearInviteRepliesForLocation(loc.character, currentSceneName);
+            TextThreads.CloseOvertakenBy(loc.character, currentSceneName);
 
             route.conversation.Start_Conversation();
             go_to_next_node = false;

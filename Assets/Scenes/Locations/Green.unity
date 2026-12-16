@@ -3575,6 +3575,10 @@ PrefabInstance:
       value: Do you want to grab lunch?
       objectReference: {fileID: 0}
     - target: {fileID: -5143952188114400212, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: textMessage.closedByLocation
+      value: Dining Hall
+      objectReference: {fileID: 0}
+    - target: {fileID: -5143952188114400212, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
       propertyPath: textMessage.from
       value: 4
       objectReference: {fileID: 0}

@@ -73,7 +73,7 @@ public class FriendsView : MonoBehaviour
 
             if (vm.unreadCount || vm.notificationBubble)
             {
-                int unread = TextThreads.GetUnreadCount(who);
+                int unread = TextThreads.GetAttentionCount(who);
                 if (vm.unreadCount) vm.unreadCount.text = unread.ToString();
                 if (vm.notificationBubble) vm.notificationBubble.SetActive(unread > 0);
             }
@@ -100,10 +100,7 @@ public class FriendsView : MonoBehaviour
     private void ShowThread(Character who)
     {
         if (listRoot) listRoot.gameObject.SetActive(false);
-        // threadPanel.Show(who) already marks read correctly, up to whatever it actually
-        // rendered (TextThreadPanel.RebuildAll -> FinishRenderPass) - a second, unscoped
-        // MarkRead(who) here would re-mark the FULL thread read regardless of what's shown,
-        // undoing that held-back-message consistency.
+        // The panel marks messages read as it shows them.
         if (threadPanel)   threadPanel.Show(who);
         headerText.text = who.ToString();
     }

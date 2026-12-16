@@ -27,106 +27,119 @@ public class TextThreadPanel : MonoBehaviour
     [SerializeField] private float postReplyHoldSeconds = 1f; // time to read the NPC's reply before leaving
     [SerializeField] private float fadeOutSeconds = 0.4f;     // fade the panel out before navigating/advancing
 
+    [Header("Week Dividers")]
+    [SerializeField] private float weekDividerFontSize = 20f;
+    [SerializeField] private Color weekDividerColor = new Color(1f, 1f, 1f, 0.6f);
+
     Character current;
     [SerializeField] private GameObject root;         // the panel GameObject
     [SerializeField] private CanvasGroup canvasGroup; // optional, if present
     [HideInInspector] public bool allowReplies = true;
 
-    // Bubbles currently on screen, in the same order as TextThreads.GetThread(current).
-    // Tracking these lets a new message be appended without destroying and
-    // reinstantiating the whole thread (which caused a visible scroll jump).
-    private readonly List<GameObject> renderedBubbles = new List<GameObject>();
+    // Everything instantiated under contentRoot, and which messages it covers. Bubbles are only
+    // ever appended, so the scroll content never shrinks and regrows.
+    private readonly List<GameObject> _spawned = new List<GameObject>();
+    private readonly HashSet<(long time, bool isPlayer, string body)> _shown = new HashSet<(long, bool, string)>();
+    private int _lastWeekStamp;
 
-    // Hard guard set for the entire duration of ReplyWithTypingDelay: no quick-reply button
-    // can be shown while a reply exchange is actively resolving, regardless of what any render
-    // pass's message list contains. Without this, quick-reply buttons for a different,
-    // already-delivered-but-held-back message could surface mid-exchange (before its own
-    // bubble ever renders) and be tapped, re-triggering a reply to an already-answered message.
+    // Set while a reply is playing out. No quick-reply buttons can appear until it finishes.
     private bool _resolvingReply;
+    private TypingBubbleHandle _typing;
+
+    // Where an accepted reply is taking the player. Kept until it happens, so closing the phone
+    // during the animation still leaves.
+    private Action _pendingDeparture;
 
     public void Show(Character other)
     {
+        CancelExchange();
         current = other;
         if (root) root.SetActive(true);
         if (canvasGroup) { canvasGroup.alpha = 1; canvasGroup.interactable = true; canvasGroup.blocksRaycasts = true; }
-        RebuildAll();
+
+        ClearBubbles();
+        foreach (var m in TextThreads.GetVisibleThread(current))
+            ShowMessage(m);
+        RenderQuickReplies();
+        ScrollToBottom();
     }
 
     public void Hide()
     {
+        if (canvasGroup) { canvasGroup.alpha = 0; canvasGroup.interactable = false; canvasGroup.blocksRaycasts = false; }
+        if (root) root.SetActive(false); // OnDisable ends any exchange in progress
+
         current = default;
         ClearBubbles();
-        if (quickReplyRoot)
-            for (int i = quickReplyRoot.childCount - 1; i >= 0; i--) Destroy(quickReplyRoot.GetChild(i).gameObject);
+        ClearQuickReplies();
+    }
 
-        if (canvasGroup) { canvasGroup.alpha = 0; canvasGroup.interactable = false; canvasGroup.blocksRaycasts = false; }
-        if (root) root.SetActive(false);
+    // Closing the phone, switching tabs and Hide() all end here. Unity drops the coroutine without
+    // running its remaining code, so anything it still owed has to be settled now. Both messages of
+    // the exchange are already stored; only the animation is lost.
+    void OnDisable()
+    {
+        var departure = _pendingDeparture;
+        CancelExchange();
+        if (departure != null && gameObject.scene.isLoaded) departure();
+    }
+
+    void OnApplicationQuit() => _pendingDeparture = null;
+
+    private void CancelExchange()
+    {
+        StopAllCoroutines();
+        _resolvingReply = false;
+        _pendingDeparture = null;
+        if (_typing != null && _typing.go) Destroy(_typing.go);
+        _typing = null;
     }
 
     private void ClearBubbles()
     {
-        foreach (var go in renderedBubbles)
+        foreach (var go in _spawned)
             if (go) Destroy(go);
-        renderedBubbles.Clear();
+        _spawned.Clear();
+        _shown.Clear();
+        _lastWeekStamp = 0;
     }
 
-    // Full teardown + rebuild - used when first opening a thread, where there's
-    // nothing on screen yet to append to.
-    private void RebuildAll()
+    private static (long, bool, string) KeyOf(TextMessage m) => (m.unixTime, m.isPlayer, m.body);
+
+    private void ShowMessage(TextMessage m)
     {
-        ClearBubbles();
-        var msgs = EffectiveThread(current);
-        foreach (var m in msgs)
-            renderedBubbles.Add(CreateBubble(m));
-        FinishRenderPass(msgs);
+        AddWeekDividerIfNeeded(m);
+        _spawned.Add(CreateBubble(m));
+        MarkShown(m);
     }
 
-    // Instantiates only the messages in `msgs` not yet on screen, leaving existing bubbles
-    // untouched so the ScrollRect's content doesn't shrink-then-regrow. Takes the list
-    // explicitly (rather than recomputing it) so a caller mid-reply-exchange (see
-    // ReplyWithTypingDelay) can cap exactly how far this reveals.
-    private void AppendNewMessages(List<TextMessage> msgs)
+    private void MarkShown(TextMessage m)
     {
-        for (int i = renderedBubbles.Count; i < msgs.Count; i++)
-            renderedBubbles.Add(CreateBubble(msgs[i]));
-        FinishRenderPass(msgs);
+        _shown.Add(KeyOf(m));
+        TextThreads.MarkRead(current, m);
     }
 
-    // Holds the rendered thread at the first unanswered, unlocked NPC quick-reply message.
-    // Later messages from this character still exist in storage with their real timestamps
-    // (nothing here touches TextThreads' data), they just aren't shown yet - so the player
-    // always resolves replies in the order the conversations actually happened, instead of
-    // a newer message (from an unrelated conversation elsewhere) ever being visible/
-    // answerable before an older one still awaiting a reply.
-    //
-    // Callers mid-reply-exchange (see ReplyWithTypingDelay) must NOT re-derive their reveal
-    // list by re-scanning this with a position count: a message delivered earlier in real
-    // time at a different location, but still held back pending its own reply, can sort
-    // chronologically BETWEEN repliedTo and the player's brand-new reply (its timestamp
-    // predates this exchange even though it was discovered by the player after). A count-
-    // based cap would then land on THAT message instead of this exchange's own player-reply/
-    // follow-up. Build the reveal list explicitly from what's already known there instead.
-    private static List<TextMessage> EffectiveThread(Character who)
+    // A "Week N" line wherever the thread moves to a different week, so a backlog reads as a
+    // backlog rather than as one odd conversation. Unstamped messages (older saves) get none.
+    private void AddWeekDividerIfNeeded(TextMessage m)
     {
-        var all = TextThreads.GetThread(who);
-        int week = Mathf.RoundToInt(StatsManager.Get_Numbered_Stat("Week"));
+        if (m.weekStamp <= 0 || m.weekStamp == _lastWeekStamp) return;
+        _lastWeekStamp = m.weekStamp;
 
-        for (int i = 0; i < all.Count; i++)
-        {
-            var m = all[i];
-            if (!m.isPlayer && m.quickReplies != null && m.quickReplies.Count > 0 &&
-                (m.unlockWeek <= 0 || week >= m.unlockWeek))
-                return all.GetRange(0, i + 1);
-        }
+        var go = new GameObject("Week Divider", typeof(RectTransform), typeof(LayoutElement));
+        go.transform.SetParent(contentRoot, false);
+        go.GetComponent<LayoutElement>().preferredHeight = weekDividerFontSize * 1.5f;
 
-        return all;
-    }
-
-    private void FinishRenderPass(List<TextMessage> msgs)
-    {
-        RenderQuickReplies(msgs);
-        if (current != Character.NONE) TextThreads.MarkRead(current, msgs);
-        ScrollToBottom();
+        var label = go.AddComponent<TextMeshProUGUI>();
+        var bubble = npcBubblePrefab ? npcBubblePrefab.GetComponent<SpeechBubble>() : null;
+        if (bubble != null && bubble.textContainer != null) label.font = bubble.textContainer.font;
+        int week = m.weekStamp - 1;
+        label.text = week == 0 ? "Orientation" : $"Week {week}"; // same wording as the save slots
+        label.fontSize = weekDividerFontSize;
+        label.color = weekDividerColor;
+        label.alignment = TextAlignmentOptions.Center;
+        label.raycastTarget = false;
+        _spawned.Add(go);
     }
 
     private GameObject CreateBubble(TextMessage m)
@@ -167,81 +180,45 @@ public class TextThreadPanel : MonoBehaviour
         }
     }
 
-    private void RenderQuickReplies(List<TextMessage> msgs)
+    private void ClearQuickReplies()
     {
+        if (!quickReplyRoot) return;
         foreach (Transform c in quickReplyRoot) Destroy(c.gameObject);
+        quickReplyRoot.gameObject.SetActive(false);
+    }
 
-        // See _resolvingReply's own comment: no buttons while a reply exchange is in flight,
-        // independent of what msgs contains.
-        if (_resolvingReply)
+    // Offers the replies of the one message awaiting an answer: always the last visible one.
+    private void RenderQuickReplies()
+    {
+        ClearQuickReplies();
+        if (_resolvingReply || !allowReplies) return;
+
+        var visible = TextThreads.GetVisibleThread(current);
+        if (visible.Count == 0) return;
+        var pending = visible[visible.Count - 1];
+        if (!TextThreads.IsAwaitingReply(pending)) return;
+
+        foreach (var qr in pending.quickReplies)
         {
-            quickReplyRoot.gameObject.SetActive(false);
-            return;
-        }
-
-        TextMessage pendingMessage = null;
-        QuickReply[] pending = null;
-        string pendingTargetScene = null;
-
-        foreach (var m in msgs)
-        {
-            // If this NPC message offers quick replies that are now unlocked, resolve it.
-            // unlockWeek=0 means immediately available; otherwise wait until that week.
-            if (!m.isPlayer && m.quickReplies != null && m.quickReplies.Count > 0)
+            var qrButton = Instantiate(quickReplyButtonPrefab, quickReplyRoot).GetComponent<QuickReplyButton>();
+            if (qrButton == null) continue;
+            qrButton.Bind(qr.emoji, () =>
             {
-                int week = Mathf.RoundToInt(StatsManager.Get_Numbered_Stat("Week"));
-                if (m.unlockWeek <= 0 || week >= m.unlockWeek)
-                {
-                    // Oldest unanswered message wins -- msgs is ordered ascending by
-                    // unixTime (TextThreads.GetThread), so the FIRST match here is the
-                    // earliest-arrived message still awaiting a reply. Two independent
-                    // NodeMessage beats (e.g. one fired from an Apartment conversation,
-                    // another from a Lecture Hall conversation) can each land in this
-                    // shared thread with unanswered quick replies at the same time;
-                    // always resolving the older one first keeps replies in the order
-                    // messages actually arrived instead of whichever was most recent.
-                    pendingMessage = m;
-                    pending = m.quickReplies.ToArray();
-                    pendingTargetScene = m.locationForTimingOnly ? null : m.location;
-                    break;
-                }
-            }
+                if (!_resolvingReply) StartCoroutine(PlayReply(pending, qr));
+            });
         }
+        quickReplyRoot.gameObject.SetActive(true);
+    }
 
-        if (pending != null && pending.Length > 0 && allowReplies)
-        {
-            foreach (var qr in pending)
-            {
-                var btnGO = Instantiate(quickReplyButtonPrefab, quickReplyRoot);
-
-                var qrButton = btnGO.GetComponent<QuickReplyButton>();
-                if (qrButton == null) continue;
-
-                qrButton.Bind(qr.emoji, () =>
-                {
-                    // "advance_day": play the reply out, then advance to next week morning and reload Home.
-                    if (IsSpecialPayload(qr.payload, "advance_day"))
-                    {
-                        StartCoroutine(ReplyWithTypingDelay(pendingMessage, qr, advanceDayAfter: true));
-                        return;
-                    }
-
-                    // "decline": stay in phone thread. Anything else with a pending
-                    // location: play the reply out, then navigate there.
-                    bool isDecline = IsSpecialPayload(qr.payload, "decline");
-                    string targetScene = (!isDecline && !string.IsNullOrWhiteSpace(pendingTargetScene))
-                        ? pendingTargetScene
-                        : null;
-
-                    StartCoroutine(ReplyWithTypingDelay(pendingMessage, qr, targetSceneAfter: targetScene));
-                });
-            }
-            quickReplyRoot.gameObject.SetActive(true);
-        }
-        else
-        {
-            quickReplyRoot.gameObject.SetActive(false);
-        }
+    // "advance_day" moves on to next week's morning. "decline" stays in the phone. Any other reply
+    // goes to the message's location, if it has one.
+    private static Action DepartureFor(TextMessage message, QuickReply qr)
+    {
+        if (IsSpecialPayload(qr.payload, "advance_day")) return AdvanceToNextMorning;
+        if (IsSpecialPayload(qr.payload, "decline")) return null;
+        if (message.locationForTimingOnly || string.IsNullOrWhiteSpace(message.location)) return null;
+        string scene = message.location;
+        return () => HomeCutsceneController.NavigateOut(scene);
     }
 
     private void ScrollToBottom()
@@ -321,112 +298,72 @@ public class TextThreadPanel : MonoBehaviour
         if (handle.layoutElement != null) handle.layoutElement.preferredHeight = handle.originalPreferredHeight;
     }
 
-    private IEnumerator ReplyWithTypingDelay(TextMessage repliedTo, QuickReply qr, string targetSceneAfter = null, bool advanceDayAfter = false)
+    private IEnumerator PlayReply(TextMessage repliedTo, QuickReply qr)
     {
-        // Set for the ENTIRE exchange (through the optional leaving-thread fade/navigate at
-        // the end) so RenderQuickReplies can never show a button -- for any message, for any
-        // reason -- until this whole coroutine has finished and the player triggers a genuine
-        // fresh render. try/finally (no catch) containing yield return is legal in an iterator
-        // method; this guarantees the flag can't be left stuck true by an early return.
+        // Store everything before animating any of it (see OnDisable).
         _resolvingReply = true;
-        try
+        _pendingDeparture = DepartureFor(repliedTo, qr);
+        TextMessage playerMsg = TextThreads.SendPlayerResponse(current, repliedTo, qr, out TextMessage npcReply);
+
+        ClearQuickReplies();
+        ShowMessage(playerMsg);
+        ScrollToBottom();
+
+        if (npcReply != null) yield return RevealWithTyping(npcReply);
+
+        if (_pendingDeparture != null)
         {
-            // Snapshot exactly what's visible right now, by reference, before SendPlayerResponse
-            // clears repliedTo's quickReplies. Everything revealed below is built by explicitly
-            // extending THIS list with the exact messages this exchange adds -- not by re-scanning
-            // the full thread with a position count, which breaks once another message exists
-            // that was delivered earlier in real time (e.g. at a different location, visited
-            // before the player got around to replying here) but is still held back pending its
-            // own reply: that message can sort chronologically BETWEEN repliedTo and the player's
-            // new reply, so a count-based cap can land on IT instead of this exchange's own
-            // messages. See EffectiveThread's own comment.
-            var visibleBeforeReply = EffectiveThread(current);
+            yield return new WaitForSeconds(postReplyHoldSeconds);
+            yield return FadeOut();
+            Hide(); // disabling the panel runs the departure
+            yield break;
+        }
 
-            TextMessage playerMsg = TextThreads.SendPlayerResponse(current, repliedTo, qr);
-            var afterPlayerReply = new List<TextMessage>(visibleBeforeReply) { playerMsg };
-            AppendNewMessages(afterPlayerReply); // shows the player's bubble; scrolls down once
-
-            if (!string.IsNullOrWhiteSpace(qr.npcResponse))
+        // Anything queued behind that message now plays out as if it were arriving, up to the next
+        // one that needs a reply.
+        TextMessage next;
+        while ((next = TextThreads.GetVisibleThread(current).Find(m => !_shown.Contains(KeyOf(m)))) != null)
+        {
+            if (next.isPlayer)
             {
-                var typing = ShowTypingIndicator();
+                ShowMessage(next);
                 ScrollToBottom();
-
-                yield return new WaitForSeconds(typingDelaySeconds);
-
-                // Anchored to the player's reply, not wall-clock time when this delayed append
-                // actually executes -- guarantees this follow-up always sorts immediately after
-                // the reply it belongs to, even if an unrelated NodeMessage elsewhere gets
-                // delivered (and timestamped) during the typing-indicator delay.
-                TextThreads.AppendNpcReply(current, qr.npcResponse, playerMsg.unixTime);
-
-                // Morph the "..." bubble into the real reply in place, instead of tearing
-                // down and rebuilding the whole thread - avoids a second scroll jump and
-                // matches how modern messaging apps resolve a typing indicator.
-                ResolveTypingIndicator(typing, qr.npcResponse);
-                renderedBubbles.Add(typing.go);
-
-                // Mirrors exactly what AppendNpcReply just wrote to storage, for the same reason
-                // afterPlayerReply was built explicitly above.
-                var npcFollowup = new TextMessage(current, qr.npcResponse, location: null)
-                {
-                    isPlayer = false,
-                    unixTime = playerMsg.unixTime + 1,
-                };
-                FinishRenderPass(new List<TextMessage>(afterPlayerReply) { npcFollowup });
             }
-
-            bool leavingThread = advanceDayAfter || !string.IsNullOrWhiteSpace(targetSceneAfter);
-            if (leavingThread)
-            {
-                yield return new WaitForSeconds(postReplyHoldSeconds);
-
-                // Inlined rather than a nested `yield return someCoroutine()` call: Hide()
-                // deactivates `root`, and a GameObject going inactive kills any coroutine
-                // waiting to *resume* on it - including an outer coroutine paused on a
-                // nested yield. Keeping the fade inline (and calling Hide() only after
-                // everything else below has already run) avoids that trap.
-                if (canvasGroup != null)
-                {
-                    canvasGroup.interactable = false;
-                    canvasGroup.blocksRaycasts = false;
-
-                    float startAlpha = canvasGroup.alpha;
-                    float t = 0f;
-                    while (t < fadeOutSeconds)
-                    {
-                        t += Time.deltaTime;
-                        canvasGroup.alpha = Mathf.Lerp(startAlpha, 0f, t / fadeOutSeconds);
-                        yield return null;
-                    }
-                    canvasGroup.alpha = 0f;
-                }
-
-                // Fire the transition before Hide() deactivates this GameObject.
-                if (advanceDayAfter)
-                    AdvanceToNextMorning();
-                else
-                    HomeCutsceneController.NavigateOut(targetSceneAfter);
-
-                Hide();
-            }
-            else
-            {
-                // This exchange is fully resolved and we're staying in the phone - continue
-                // the conversation naturally instead of requiring a manual close/reopen to
-                // see what's next. Must clear the guard BEFORE this render pass (the `finally`
-                // below runs too late for this call) so RenderQuickReplies is actually allowed
-                // to show the next message's buttons if EffectiveThread's natural, uncapped
-                // scan now finds one newly eligible (guaranteed to sort correctly, since every
-                // timestamp in this exchange is anchored to repliedTo, not wall-clock time).
-                // If nothing new is eligible, this is a harmless no-op.
-                _resolvingReply = false;
-                AppendNewMessages(EffectiveThread(current));
-            }
+            else yield return RevealWithTyping(next);
         }
-        finally
+
+        _resolvingReply = false;
+        RenderQuickReplies();
+        ScrollToBottom();
+    }
+
+    // "..." for a moment, then the same bubble becomes the message, so the scroll doesn't jump.
+    private IEnumerator RevealWithTyping(TextMessage m)
+    {
+        AddWeekDividerIfNeeded(m);
+        _typing = ShowTypingIndicator();
+        ScrollToBottom();
+        yield return new WaitForSeconds(typingDelaySeconds);
+
+        ResolveTypingIndicator(_typing, m.body);
+        _spawned.Add(_typing.go);
+        _typing = null;
+        MarkShown(m);
+        ScrollToBottom();
+    }
+
+    private IEnumerator FadeOut()
+    {
+        if (canvasGroup == null) yield break;
+        canvasGroup.interactable = false;
+        canvasGroup.blocksRaycasts = false;
+        float startAlpha = canvasGroup.alpha;
+        for (float t = 0f; t < fadeOutSeconds; t += Time.deltaTime)
         {
-            _resolvingReply = false;
+            canvasGroup.alpha = Mathf.Lerp(startAlpha, 0f, t / fadeOutSeconds);
+            yield return null;
         }
+        canvasGroup.alpha = 0f;
     }
 
     private static bool IsSpecialPayload(string payload, string value) =>

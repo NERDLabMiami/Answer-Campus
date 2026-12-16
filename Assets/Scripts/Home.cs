@@ -25,12 +25,19 @@ public class Home : MonoBehaviour
 
     private const string TRIG_NOTIFY  = "notification";
     private const string TRIG_DEFAULT = "default";
-    private const string STAT_PHONE_HAS_NEW = "PhoneHasNewActivity";
+    private bool? _shownHasNew;
 
     private void OnEnable()
     {
+        _shownHasNew = null; // the animator resets when it's disabled
+        TextThreads.Changed += RefreshPhoneButtonIndicator;
         RefreshPhoneButtonIndicator();
         RefreshHomeObjects();
+    }
+
+    private void OnDisable()
+    {
+        TextThreads.Changed -= RefreshPhoneButtonIndicator;
     }
 
     public void RefreshHomeObjects()
@@ -45,8 +52,9 @@ public class Home : MonoBehaviour
 
     private void RefreshPhoneButtonIndicator()
     {
-        // Source of truth is the stat set by NodeMessage/NodeEvent/NodeContact (not Phone/PhoneDataService)
-        bool hasNew = StatsManager.Get_Boolean_Stat(STAT_PHONE_HAS_NEW);
+        bool hasNew = PhoneIndicator.NeedsAttention(canReply: true);
+        if (_shownHasNew == hasNew) return;
+        _shownHasNew = hasNew;
 
         if (phoneButtonImage != null)
             phoneButtonImage.sprite = hasNew ? phoneNewMessages : phoneNoNewMessages;
@@ -62,21 +70,11 @@ public class Home : MonoBehaviour
     // Wire the menu button OnClick to this
     public void OpenPhone()
     {
-        // Clear the indicator when the player opens the phone UI
-        StatsManager.Set_Boolean_Stat(STAT_PHONE_HAS_NEW, false);
-        ClearPhoneButtonIndicator();
-
+        // Opening the phone clears new-contact/agenda activity (Phone.OnEnable). The button only
+        // settles once every message has been read and answered.
         if (phone != null)
             phone.SetActive(true);
-    }
-
-    private void ClearPhoneButtonIndicator()
-    {
-        if (phoneButtonImage != null)
-            phoneButtonImage.sprite = phoneNoNewMessages;
-
-        if (phoneButtonAnimator != null)
-            phoneButtonAnimator.SetTrigger(TRIG_DEFAULT);
+        RefreshPhoneButtonIndicator();
     }
 
     public void Quit()

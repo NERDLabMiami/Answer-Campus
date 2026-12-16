@@ -726,7 +726,7 @@ namespace AnswerCampus.Simulation
                     {
                         triedQuitToHomeRecovery = true;
                         LastUsedQuitToHomeRecovery = true;
-                        HomeCutsceneController.RestoreDepartureSnapshot();
+                        HomeCutsceneController.RestoreDepartureSnapshot(restoreCharacterPins: false);
                         LocationRouter.Go("Home");
                         idleStartTime = Time.realtimeSinceStartup;
                         yield return null;

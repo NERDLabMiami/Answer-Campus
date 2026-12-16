@@ -32,6 +32,17 @@ public class TextMessage : System.IEquatable<TextMessage>
     [UnityEngine.HideInInspector]
     public int unlockWeek; // 0 = immediately visible; computed by NodeMessage, never hand-authored
 
+    [UnityEngine.HideInInspector]
+    public int weekStamp; // week sent + 1, set on delivery; 0 = unknown (messages saved before this existed)
+
+    // When the story overtakes an unanswered message it stays in the thread, without reply buttons.
+    [UnityEngine.Tooltip("Whose conversation overtakes this message. NONE = the sender's.")]
+    public Character closedByCharacter;
+    [UnityEngine.Tooltip("Scene where that conversation happens, e.g. Dining Hall. Empty = use Location. If both are empty, no conversation closes this message.")]
+    public string closedByLocation;
+    [UnityEngine.Min(0), UnityEngine.Tooltip("Also close this many weeks after it was sent. 0 = never.")]
+    public int closesAfterWeeks;
+
     public List<QuickReply> quickReplies;
     [System.NonSerialized] public TextMessage positiveResponseBranch;
     [System.NonSerialized] public TextMessage negativeResponseBranch;
