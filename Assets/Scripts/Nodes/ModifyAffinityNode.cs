@@ -16,6 +16,9 @@ namespace VNEngine
                 switch (mode)
                 {
                     case AffinityModifyMode.Add_Amount:
+                        // Affinity starts at 0 the first time it changes; that's expected, not a missing stat.
+                        if (!StatsManager.Numbered_Stat_Exists(key))
+                            StatsManager.Set_Numbered_Stat(key, 0f);
                         StatsManager.Add_To_Numbered_Stat(key, amount);
                         break;
                     case AffinityModifyMode.Set_To:
