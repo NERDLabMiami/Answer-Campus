@@ -28,11 +28,12 @@ namespace VNEngine
                 unlocked = true
             };
 
+            bool isNew = !GameEvents.HasCustomEvent(ev.id);
             GameEvents.RegisterOrUpdateCustomEvent(ev);
             Debug.Log(
                 $"[NodeEvent] Registered custom agenda event '{ev.name}' " +
                 $"(id={ev.id}, week={ev.week}, location={ev.location})");
-            StatsManager.Set_Boolean_Stat("PhoneHasNewActivity", true);
+            if (isNew) PhoneIndicator.SetNewActivity(true);
             Finish_Node();
         }
 

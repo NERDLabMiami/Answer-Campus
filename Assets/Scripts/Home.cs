@@ -52,7 +52,7 @@ public class Home : MonoBehaviour
 
     private void RefreshPhoneButtonIndicator()
     {
-        bool hasNew = PhoneIndicator.NeedsAttention(canReply: true);
+        bool hasNew = PhoneIndicator.NeedsAttention();
         if (_shownHasNew == hasNew) return;
         _shownHasNew = hasNew;
 
@@ -71,7 +71,7 @@ public class Home : MonoBehaviour
     public void OpenPhone()
     {
         // Opening the phone clears new-contact/agenda activity (Phone.OnEnable). The button only
-        // settles once every message has been read and answered.
+        // settles once every message has been read. Owed replies only show in the friends list.
         if (phone != null)
             phone.SetActive(true);
         RefreshPhoneButtonIndicator();

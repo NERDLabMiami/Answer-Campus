@@ -83,32 +83,31 @@ public static class TextThreads
     // ---- What needs attention ----
 
     /// <summary>
-    /// Visible messages the player hasn't read, plus one if they've read a message but still owe it
-    /// a reply. Queued messages aren't counted until they're revealed.
+    /// Visible messages the player hasn't read. Queued messages aren't counted until they're revealed.
     /// </summary>
-    public static int GetAttentionCount(Character who, bool includeOwedReply = true)
+    public static int GetUnreadCount(Character who)
     {
-        var visible = GetVisibleThread(who);
-        if (visible.Count == 0) return 0;
-
         long lastRead = GetLastRead(who);
-        int count = visible.Count(m => !m.isPlayer && m.unixTime > lastRead && IsUnlocked(m));
+        return GetVisibleThread(who).Count(m => !m.isPlayer && m.unixTime > lastRead && IsUnlocked(m));
+    }
 
-        var last = visible[visible.Count - 1];
-        if (includeOwedReply && last.unixTime <= lastRead && IsAwaitingReply(last)) count++;
+    /// <summary>
+    /// The friends list badge: unread messages, plus one if the player has read a message but still
+    /// owes it a reply.
+    /// </summary>
+    public static int GetAttentionCount(Character who)
+    {
+        int count = GetUnreadCount(who);
+        var last = GetVisibleThread(who).LastOrDefault();
+        if (last != null && last.unixTime <= GetLastRead(who) && IsAwaitingReply(last)) count++;
         return count;
     }
 
     /// <summary>
-    /// Whether any contact needs attention. Pass includeOwedReply: false for the in-conversation
-    /// phone, which is read-only: the player can't clear an owed reply from there.
+    /// Whether any contact has an unread message. This drives the phone buttons; owed replies are
+    /// left out so a message the player has already seen doesn't animate the button again.
     /// </summary>
-    public static bool AnyNeedAttention(bool includeOwedReply = true)
-    {
-        foreach (var who in GetAll().Select(m => m.from).Distinct())
-            if (GetAttentionCount(who, includeOwedReply) > 0) return true;
-        return false;
-    }
+    public static bool AnyUnread() => GetAll().Select(m => m.from).Distinct().Any(who => GetUnreadCount(who) > 0);
 
     static List<CharacterReadMarker> GetMarkers()
         => PlayerPrefsExtra.GetList<CharacterReadMarker>(ReadKey, new List<CharacterReadMarker>());
@@ -151,7 +150,8 @@ public static class TextThreads
         bool visiting = StatsManager.Numbered_Stat_Exists("VisitWeek");
         msg.weekStamp = Stat(visiting ? "VisitWeek" : "Week") + 1;
         msg.dayOffset = Stat(visiting ? "VisitDayOffset" : "DayOffset");
-        msg.unixTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        // Always newer than the read marker, which outlives messages un-sent by quitting to Home.
+        msg.unixTime = Math.Max(DateTimeOffset.UtcNow.ToUnixTimeSeconds(), GetLastRead(msg.from) + 1);
         foreach (var m in all)
             if (m.from == msg.from) msg.unixTime = Math.Max(msg.unixTime, m.unixTime + ReplyGap);
 

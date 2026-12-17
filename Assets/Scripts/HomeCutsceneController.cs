@@ -162,7 +162,8 @@ public class HomeCutsceneController : MonoBehaviour
     private static List<string> _departureItems;
     // Phone state lives in PlayerPrefs, outside StatsManager. Without it, abandoning a conversation
     // un-sent its messages in the stats but left them in the thread, so replaying sent them twice.
-    private static readonly string[] _departurePrefKeys = { "messages", "lastReadMessages", "characterLocations" };
+    // Read markers are left out on purpose: what the player has read stays read.
+    private static readonly string[] _departurePrefKeys = { "messages", "characterLocations" };
     private static string[] _departurePrefs;
 
     private static void TakeDepartureSnapshot()
@@ -178,10 +179,12 @@ public class HomeCutsceneController : MonoBehaviour
     public static bool RestoreDepartureSnapshot(bool restoreCharacterPins = true)
     {
         if (_departureSnapshot == null) return false;
+        bool activitySeen = !StatsManager.Get_Boolean_Stat(PhoneIndicator.NewActivityStat);
         StatsManager.boolean_stats  = new Dictionary<string, bool>(_departureSnapshot.booleanStats);
         StatsManager.numbered_stats = new Dictionary<string, float>(_departureSnapshot.numberedStats);
         StatsManager.string_stats   = new Dictionary<string, string>(_departureSnapshot.stringStats);
         StatsManager.items          = new List<string>(_departureItems);
+        if (activitySeen) StatsManager.Set_Boolean_Stat(PhoneIndicator.NewActivityStat, false);
         for (int i = 0; i < _departurePrefKeys.Length; i++)
         {
             if (!restoreCharacterPins && _departurePrefKeys[i] == "characterLocations") continue;

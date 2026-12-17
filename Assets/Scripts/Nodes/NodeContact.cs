@@ -14,11 +14,14 @@ namespace VNEngine
         // Called initially when the node is run, put most of your logic here
         public override void Run_Node()
         {
+            // Several conversations can add the same contact; only the first is news.
+            bool isNew = !Friend.IsFriend(character);
+
             Friend friendship = new Friend();
             friendship.characterName = character.ToString();
             friendship.relationship = Relationship.FRIEND;
             friendship.AddToContacts();
-            StatsManager.Set_Boolean_Stat("PhoneHasNewActivity", true);
+            if (isNew) PhoneIndicator.SetNewActivity(true);
             Debug.Log($"Added contact {character} to list");
             Finish_Node();
         }

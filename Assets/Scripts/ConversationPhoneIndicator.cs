@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using VNEngine;
 
@@ -7,8 +8,18 @@ public static class PhoneIndicator
     // Set by NodeContact and NodeEvent, cleared when the phone opens. Messages don't use it.
     public const string NewActivityStat = "PhoneHasNewActivity";
 
-    public static bool NeedsAttention(bool canReply) =>
-        StatsManager.Get_Boolean_Stat(NewActivityStat) || TextThreads.AnyNeedAttention(includeOwedReply: canReply);
+    /// <summary>Raised whenever the new-activity flag is set or cleared.</summary>
+    public static event Action ActivityChanged;
+
+    public static void SetNewActivity(bool value)
+    {
+        StatsManager.Set_Boolean_Stat(NewActivityStat, value);
+        ActivityChanged?.Invoke();
+    }
+
+    /// <summary>True only for things the player hasn't seen yet.</summary>
+    public static bool NeedsAttention() =>
+        StatsManager.Get_Boolean_Stat(NewActivityStat) || TextThreads.AnyUnread();
 }
 
 /// <summary>Drives the phone button's animation during conversations.</summary>
@@ -22,6 +33,7 @@ public class ConversationPhoneIndicator : MonoBehaviour
         _shown = null; // the animator resets when it's disabled
         VNEngine.UIManager.OnNodeCompleted += Refresh;
         TextThreads.Changed += Refresh;
+        PhoneIndicator.ActivityChanged += Refresh;
         Refresh();
     }
 
@@ -29,12 +41,13 @@ public class ConversationPhoneIndicator : MonoBehaviour
     {
         VNEngine.UIManager.OnNodeCompleted -= Refresh;
         TextThreads.Changed -= Refresh;
+        PhoneIndicator.ActivityChanged -= Refresh;
     }
 
     void Refresh()
     {
         if (phoneButtonAnimator == null) return;
-        bool hasNew = PhoneIndicator.NeedsAttention(canReply: false);
+        bool hasNew = PhoneIndicator.NeedsAttention();
         if (_shown == hasNew) return;
         _shown = hasNew;
         phoneButtonAnimator.SetTrigger(hasNew ? "notification" : "default");
