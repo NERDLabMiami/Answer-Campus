@@ -60,7 +60,7 @@ namespace VNEngine
                 weekLabel = week == 0 ? "Orientation" : "Week " + week;
             }
 
-            return playerName + " — " + weekLabel + "\n" + save.time_saved.ToShortDateString();
+            return playerName + " — " + weekLabel;
         }
     }
 }
