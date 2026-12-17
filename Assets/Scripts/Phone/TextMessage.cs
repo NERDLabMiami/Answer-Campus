@@ -35,6 +35,9 @@ public class TextMessage : System.IEquatable<TextMessage>
     [UnityEngine.HideInInspector]
     public int weekStamp; // week sent + 1, set on delivery; 0 = unknown (messages saved before this existed)
 
+    [UnityEngine.HideInInspector]
+    public int dayOffset; // day within that week, as used by SemesterHelper.GetDate
+
     // When the story overtakes an unanswered message it stays in the thread, without reply buttons.
     [UnityEngine.Tooltip("Whose conversation overtakes this message. NONE = the sender's.")]
     public Character closedByCharacter;

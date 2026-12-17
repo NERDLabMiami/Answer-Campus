@@ -29,7 +29,8 @@ public static class TextThreads
     /// <summary>Raised whenever messages or read markers change.</summary>
     public static event Action Changed;
 
-    static int CurrentWeek => Mathf.RoundToInt(StatsManager.Get_Numbered_Stat("Week"));
+    static int Stat(string name) => Mathf.RoundToInt(StatsManager.Get_Numbered_Stat(name));
+    static int CurrentWeek => Stat("Week");
 
     // ---- Storage ----
     public static List<TextMessage> GetAll()
@@ -138,14 +139,18 @@ public static class TextThreads
 
     // ---- Sending ----
 
-    /// <summary>Stores a copy of an authored NPC message, stamped with the time and week it was sent.</summary>
+    /// <summary>Stores a copy of an authored NPC message, stamped with the time and in-game date it was sent.</summary>
     public static void Deliver(TextMessage authored)
     {
         var all = GetAll();
         // Deep copy: the authored message is a live scene object and must never be edited by replies.
         var msg = JsonUtility.FromJson<TextMessage>(JsonUtility.ToJson(authored));
         msg.isPlayer = false;
-        msg.weekStamp = CurrentWeek + 1;
+        // Dated by the visit it was sent during (HomeCutsceneController.RecordVisitDate). The
+        // fallback covers a scene played directly in the editor.
+        bool visiting = StatsManager.Numbered_Stat_Exists("VisitWeek");
+        msg.weekStamp = Stat(visiting ? "VisitWeek" : "Week") + 1;
+        msg.dayOffset = Stat(visiting ? "VisitDayOffset" : "DayOffset");
         msg.unixTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
         foreach (var m in all)
             if (m.from == msg.from) msg.unixTime = Math.Max(msg.unixTime, m.unixTime + ReplyGap);
@@ -167,16 +172,16 @@ public static class TextThreads
             !m.isPlayer && m.from == to && m.unixTime == repliedTo.unixTime && m.body == repliedTo.body);
         if (stored != null) stored.quickReplies = null;
 
-        // Both keep the original message's week, so a late reply stays part of that week's exchange.
+        // Both keep the original message's date, so a late reply stays part of that day's exchange.
         var playerMsg = new TextMessage(to, reply.ComposePlayerMessage(), location: null)
-            { isPlayer = true, unixTime = repliedTo.unixTime + 1, weekStamp = repliedTo.weekStamp };
+            { isPlayer = true, unixTime = repliedTo.unixTime + 1, weekStamp = repliedTo.weekStamp, dayOffset = repliedTo.dayOffset };
         all.Add(playerMsg);
 
         npcReply = null;
         if (!string.IsNullOrWhiteSpace(reply.npcResponse))
         {
             npcReply = new TextMessage(to, reply.npcResponse, location: null)
-                { unixTime = repliedTo.unixTime + 2, weekStamp = repliedTo.weekStamp };
+                { unixTime = repliedTo.unixTime + 2, weekStamp = repliedTo.weekStamp, dayOffset = repliedTo.dayOffset };
             all.Add(npcReply);
         }
 

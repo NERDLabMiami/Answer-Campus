@@ -27,9 +27,9 @@ public class TextThreadPanel : MonoBehaviour
     [SerializeField] private float postReplyHoldSeconds = 1f; // time to read the NPC's reply before leaving
     [SerializeField] private float fadeOutSeconds = 0.4f;     // fade the panel out before navigating/advancing
 
-    [Header("Week Dividers")]
-    [SerializeField] private float weekDividerFontSize = 20f;
-    [SerializeField] private Color weekDividerColor = new Color(1f, 1f, 1f, 0.6f);
+    [Header("Date Dividers")]
+    [SerializeField] private float dateDividerFontSize = 20f;
+    [SerializeField] private Color dateDividerColor = new Color(1f, 1f, 1f, 0.6f);
 
     Character current;
     [SerializeField] private GameObject root;         // the panel GameObject
@@ -40,7 +40,7 @@ public class TextThreadPanel : MonoBehaviour
     // ever appended, so the scroll content never shrinks and regrows.
     private readonly List<GameObject> _spawned = new List<GameObject>();
     private readonly HashSet<(long time, bool isPlayer, string body)> _shown = new HashSet<(long, bool, string)>();
-    private int _lastWeekStamp;
+    private (int week, int day) _lastDate;
 
     // Set while a reply is playing out. No quick-reply buttons can appear until it finishes.
     private bool _resolvingReply;
@@ -101,14 +101,14 @@ public class TextThreadPanel : MonoBehaviour
             if (go) Destroy(go);
         _spawned.Clear();
         _shown.Clear();
-        _lastWeekStamp = 0;
+        _lastDate = default;
     }
 
     private static (long, bool, string) KeyOf(TextMessage m) => (m.unixTime, m.isPlayer, m.body);
 
     private void ShowMessage(TextMessage m)
     {
-        AddWeekDividerIfNeeded(m);
+        AddDateDividerIfNeeded(m);
         _spawned.Add(CreateBubble(m));
         MarkShown(m);
     }
@@ -119,24 +119,24 @@ public class TextThreadPanel : MonoBehaviour
         TextThreads.MarkRead(current, m);
     }
 
-    // A "Week N" line wherever the thread moves to a different week, so a backlog reads as a
+    // The in-game date wherever the thread moves to a different day, so a backlog reads as a
     // backlog rather than as one odd conversation. Unstamped messages (older saves) get none.
-    private void AddWeekDividerIfNeeded(TextMessage m)
+    private void AddDateDividerIfNeeded(TextMessage m)
     {
-        if (m.weekStamp <= 0 || m.weekStamp == _lastWeekStamp) return;
-        _lastWeekStamp = m.weekStamp;
+        var date = (m.weekStamp, m.dayOffset);
+        if (m.weekStamp <= 0 || date == _lastDate) return;
+        _lastDate = date;
 
-        var go = new GameObject("Week Divider", typeof(RectTransform), typeof(LayoutElement));
+        var go = new GameObject("Date Divider", typeof(RectTransform), typeof(LayoutElement));
         go.transform.SetParent(contentRoot, false);
-        go.GetComponent<LayoutElement>().preferredHeight = weekDividerFontSize * 1.5f;
+        go.GetComponent<LayoutElement>().preferredHeight = dateDividerFontSize * 1.5f;
 
         var label = go.AddComponent<TextMeshProUGUI>();
         var bubble = npcBubblePrefab ? npcBubblePrefab.GetComponent<SpeechBubble>() : null;
         if (bubble != null && bubble.textContainer != null) label.font = bubble.textContainer.font;
-        int week = m.weekStamp - 1;
-        label.text = week == 0 ? "Orientation" : $"Week {week}"; // same wording as the save slots
-        label.fontSize = weekDividerFontSize;
-        label.color = weekDividerColor;
+        label.text = SemesterHelper.GetDateLabel(m.weekStamp - 1, m.dayOffset);
+        label.fontSize = dateDividerFontSize;
+        label.color = dateDividerColor;
         label.alignment = TextAlignmentOptions.Center;
         label.raycastTarget = false;
         _spawned.Add(go);
@@ -340,7 +340,7 @@ public class TextThreadPanel : MonoBehaviour
     // "..." for a moment, then the same bubble becomes the message, so the scroll doesn't jump.
     private IEnumerator RevealWithTyping(TextMessage m)
     {
-        AddWeekDividerIfNeeded(m);
+        AddDateDividerIfNeeded(m);
         _typing = ShowTypingIndicator();
         ScrollToBottom();
         yield return new WaitForSeconds(typingDelaySeconds);

@@ -349,6 +349,14 @@ public class HomeCutsceneController : MonoBehaviour
         IsCutscenePlaying = false;
     }
 
+    // The date shown on the way out. Week and DayOffset can already point at the return home (or
+    // be moved on mid-conversation), so texts sent during the visit are dated from this instead.
+    private static void RecordVisitDate(int week, int dayOffset)
+    {
+        StatsManager.Set_Numbered_Stat("VisitWeek", week);
+        StatsManager.Set_Numbered_Stat("VisitDayOffset", dayOffset);
+    }
+
     private IEnumerator LeaveRoom(string targetScene, string description = null)
     {
         IsCutscenePlaying = true;
@@ -385,6 +393,7 @@ public class HomeCutsceneController : MonoBehaviour
         bool isGameDeparture = targetScene == cheerScene || targetScene == footballScene;
         int  displayOffset  = isGameDeparture ? 5 : dayOffset;   // Saturday = Monday + 5 days
         int  displayPhase   = isGameDeparture ? 1 : leavingPhase; // game is always afternoon
+        RecordVisitDate(leavingWeek, displayOffset);
         string dayAndTime   = SemesterHelper.GetDayAndTimeLabel(leavingWeek, displayOffset, displayPhase);
         string fullDate     = SemesterHelper.GetDateLabel(leavingWeek, displayOffset);
         var    locData      = LocationData.Find(targetScene);
@@ -529,6 +538,7 @@ public class HomeCutsceneController : MonoBehaviour
             // overlay label so the departure still reads "Friday Afternoon."
             StatsManager.Set_Numbered_Stat("DayOffset", dayOffset + 1f);
             StatsManager.Set_Numbered_Stat("DayPhase",  1f);
+            RecordVisitDate(week, dayOffset);
             calendar?.SyncTimeOfDay();
 
             WriteCheckpoint();
