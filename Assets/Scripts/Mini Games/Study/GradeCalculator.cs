@@ -50,9 +50,31 @@ public static class GradeCalculator
         _ => 0.0f, // F
     };
 
-    /// <summary>The exam-in-progress's live letter grade, from strikes used so far.</summary>
+    /// <summary>
+    /// The exam-in-progress's live letter grade, from strikes used so far. Derived from the same
+    /// linear points as the GPA (exam half × 2 = the exam's own 0–4 GPA), so letter, flash and
+    /// projected GPA always agree: with a pool of 4, each strike is one letter (A, B, C, D, F).
+    /// Percent bands (LetterGrade) would call 1 strike of 4 (75%) a C while the GPA treats it as a B.
+    /// </summary>
     public static string CurrentExamLetterGrade(int strikes, int strikePool)
-        => LetterGrade(ExamPercent(strikes, strikePool));
+        => LetterFromGpa(ExamHalfPointsFromPercent(ExamPercent(strikes, strikePool)) * 2f);
+
+    /// <summary>Letter for a 0–4 GPA value: the nearest standard letter at or below it (midpoint cutoffs).</summary>
+    public static string LetterFromGpa(float gpa)
+    {
+        if (gpa >= 3.85f) return "A";
+        if (gpa >= 3.5f)  return "A-";
+        if (gpa >= 3.15f) return "B+";
+        if (gpa >= 2.85f) return "B";
+        if (gpa >= 2.5f)  return "B-";
+        if (gpa >= 2.15f) return "C+";
+        if (gpa >= 1.85f) return "C";
+        if (gpa >= 1.5f)  return "C-";
+        if (gpa >= 1.15f) return "D+";
+        if (gpa >= 0.85f) return "D";
+        if (gpa >= 0.5f)  return "D-";
+        return "F";
+    }
 
     /// <summary>Continuous exam-half GPA contribution, proportional to percent correct (no letter-band snapping).</summary>
     public static float ExamHalfPointsFromPercent(float percent) => Mathf.Clamp(percent, 0f, 100f) / 100f * ExamHalf;
