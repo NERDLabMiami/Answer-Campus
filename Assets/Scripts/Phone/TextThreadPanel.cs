@@ -221,9 +221,25 @@ public class TextThreadPanel : MonoBehaviour
         return () => HomeCutsceneController.NavigateOut(scene);
     }
 
+    // Ends the visible area at the top of the reply buttons, and makes the content at least that
+    // tall so a short thread (bottom-aligned by its layout group) sits just above them.
+    private void FitViewport()
+    {
+        var viewport = scrollRect.viewport;
+        if (viewport == null) return;
+
+        bool showingReplies = quickReplyRoot && quickReplyRoot.gameObject.activeSelf;
+        float replyHeight = showingReplies ? ((RectTransform)quickReplyRoot).rect.height : 0f;
+        viewport.offsetMin = new Vector2(viewport.offsetMin.x, replyHeight);
+
+        var layout = scrollRect.content ? scrollRect.content.GetComponent<LayoutElement>() : null;
+        if (layout != null) layout.minHeight = viewport.rect.height;
+    }
+
     private void ScrollToBottom()
     {
         if (scrollRect == null) return;
+        FitViewport();
         // ForceUpdateCanvases alone doesn't reliably settle a freshly rebuilt
         // ContentSizeFitter/VerticalLayoutGroup before we read its height, which caused
         // a visible jump-to-top-then-back-down. Force-rebuilding content's own layout
@@ -282,7 +298,7 @@ public class TextThreadPanel : MonoBehaviour
         if (handle.layoutElement != null)
         {
             handle.originalPreferredHeight = handle.layoutElement.preferredHeight;
-            handle.layoutElement.preferredHeight = 50;
+            handle.layoutElement.preferredHeight = 100; // the profile picture's height
         }
 
         return handle;

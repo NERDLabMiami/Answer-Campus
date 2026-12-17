@@ -27,11 +27,8 @@ public class Phone : MonoBehaviour
     [Header("Mode")]
     [SerializeField] private GameObject mapNavButton;
 
-    private enum PhoneTab { Friends, Map, Agenda }
-
     private Animator anim;
     private PhoneMode _mode = PhoneMode.Home;
-    private PhoneTab _currentTab = PhoneTab.Friends;
 
     void Awake()
     {
@@ -42,23 +39,15 @@ public class Phone : MonoBehaviour
     {
         anim = GetComponent<Animator>();
         RefreshNotificationBadge();
-        ShowFriends(); // default
     }
 
-    // Re-pull latest data every time the phone is reactivated (e.g. after a
-    // NodeContact/NodeMessage node runs while the phone was closed) instead
-    // of only on the object's first-ever Start().
+    // The phone always opens on the agenda, whichever tab it was closed on.
     void OnEnable()
     {
         // Covers new contacts and agenda events; messages track their own read state.
         StatsManager.Set_Boolean_Stat(PhoneIndicator.NewActivityStat, false);
         RefreshNotificationBadge();
-        switch (_currentTab)
-        {
-            case PhoneTab.Map:    ShowMap();    break;
-            case PhoneTab.Agenda: ShowAgenda(); break;
-            default:              ShowFriends(); break;
-        }
+        ShowAgenda();
     }
 
     // ---- Mode ----
@@ -82,7 +71,6 @@ public class Phone : MonoBehaviour
     public void ShowMap()
     {
         if (_mode == PhoneMode.Conversation) return;
-        _currentTab = PhoneTab.Map;
         title.text = "Finder";
         HideOverlays();
         TogglePanels(map: true);
@@ -123,7 +111,6 @@ public class Phone : MonoBehaviour
 
     public void ShowFriends()
     {
-        _currentTab = PhoneTab.Friends;
         title.text = "Friends";
         HideOverlays();
         TogglePanels(friends:true);
@@ -133,7 +120,6 @@ public class Phone : MonoBehaviour
 
     public void ShowAgenda()
     {
-        _currentTab = PhoneTab.Agenda;
         title.text = "Agenda";
         HideOverlays();
         TogglePanels(agenda:true);

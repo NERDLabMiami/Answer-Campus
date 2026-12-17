@@ -55,6 +55,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 158569
+--- !u!114 &-7100473743511507699
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Picnic/Phase
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Phase
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 359526094
+    data2: 4055903078
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Opening
+  - Conflict
+  - Resolution
+  Exists: 1
 --- !u!114 &-6960244031982086609
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -136,6 +163,34 @@ MonoBehaviour:
   IsOneShot: 0
   Parameters:
   - {fileID: 4305483399260037555}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-6402806589788414236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Conversation/Exploration
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Conversation/Exploration
+  Guid:
+    Data1: -879773809
+    Data2: 1292793321
+    Data3: -481362278
+    Data4: 1665039382
+  Banks:
+  - {fileID: 8302567331537884750}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: -3507713140058203190}
   MinDistance: 1
   MaxDistance: 20
   Length: 0
@@ -250,6 +305,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 96000
+--- !u!114 &-3507713140058203190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Exploration/Phase
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Phase
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 359526094
+    data2: 4055903078
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Opening
+  - Conflict
+  - Resolution
+  Exists: 1
 --- !u!114 &-3252486969619402163
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -265,7 +347,7 @@ MonoBehaviour:
   Path: FMODProject2.03.09/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639331001976156995
+  lastModified: 639331033211686783
   FileSizes:
   - Name: Desktop
     Value: 4970336
@@ -352,6 +434,34 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-1032629679436390713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Conversation/Picnic
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Conversation/Picnic
+  Guid:
+    Data1: 1054345762
+    Data2: 1299402522
+    Data3: -1587119473
+    Data4: 477879077
+  Banks:
+  - {fileID: 8302567331537884750}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: -7100473743511507699}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-377201369622774268
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -415,16 +525,16 @@ MonoBehaviour:
   - {fileID: -6960244031982086609}
   - {fileID: -6300990642991159049}
   - {fileID: 3161252801478860348}
-  - {fileID: 8227303143406695160}
-  - {fileID: -6725632446816013952}
-  - {fileID: -1811250119442253590}
+  - {fileID: -1032629679436390713}
+  - {fileID: -6402806589788414236}
+  - {fileID: 1243918345280822734}
   EditorParameters: []
   MasterBanks:
   - {fileID: -3252486969619402163}
   StringsBanks:
   - {fileID: 1438610184703079444}
   cacheVersion: 131860
-  cacheTime: 639331001989307147
+  cacheTime: 639331033211697842
   SerializableEventsDict:
   - key: event:/AMB_Outdoors
     index: 0
@@ -460,12 +570,6 @@ MonoBehaviour:
     index: 15
   - key: event:/Study
     index: 16
-  - key: event:/Conversation/Picnic
-    index: 17
-  - key: event:/Conversation/Exploration
-    index: 18
-  - key: event:/Conversation/Adventure
-    index: 19
 --- !u!114 &59669392965041854
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -537,7 +641,7 @@ MonoBehaviour:
   Path: FMODProject2.03.09/Build/Desktop/AMB.bank
   Name: AMB
   StudioPath: bank:/AMB
-  lastModified: 639331001975795842
+  lastModified: 639331033210665734
   FileSizes:
   - Name: Desktop
     Value: 6412864
@@ -597,6 +701,34 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 86265
+--- !u!114 &1243918345280822734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Conversation/Adventure
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Conversation/Adventure
+  Guid:
+    Data1: 2108618654
+    Data2: 1203006680
+    Data3: 1330410168
+    Data4: 2060300343
+  Banks:
+  - {fileID: 8302567331537884750}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: 8786814160489170886}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &1438610184703079444
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -612,7 +744,7 @@ MonoBehaviour:
   Path: FMODProject2.03.09/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639331001976216497
+  lastModified: 639331033211697842
   FileSizes:
   - Name: Desktop
     Value: 2084
@@ -1036,7 +1168,7 @@ MonoBehaviour:
   Path: FMODProject2.03.09/Build/Desktop/MX.bank
   Name: MX
   StudioPath: bank:/MX
-  lastModified: 639331001989307147
+  lastModified: 639331033211469435
   FileSizes:
   - Name: Desktop
     Value: 19818752
@@ -1068,3 +1200,30 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 70240
+--- !u!114 &8786814160489170886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Adventure/Phase
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Phase
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 359526094
+    data2: 4055903078
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Opening
+  - Conflict
+  - Resolution
+  Exists: 1

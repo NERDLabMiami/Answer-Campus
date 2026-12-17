@@ -29,7 +29,7 @@ public class MapView : MonoBehaviour
             System.Action onClick = () => HomeCutsceneController.NavigateOut(st.locationName, st.displayName);
 
             // Bind: use the FRIENDLY name for the label (not the route key)
-            lb.Bind(st.displayName ?? st.locationName, st.friends ?? new List<Character>(), onClick);
+            lb.Bind(st.displayName ?? st.locationName, st.friends ?? new List<Character>(), st.mapIcon, onClick);
 
             // Phone list only contains open items, so keep buttons enabled
             if (lb.button) lb.button.interactable = true;

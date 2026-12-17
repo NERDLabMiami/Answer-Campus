@@ -6,27 +6,33 @@
   <component name="ChangeListManager">
     <list default="true" id="9996ada3-4319-4fb7-8fe3-ae48058a1aa4" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Answer-Campus/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Answer-Campus/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Art/UI/Save Slot.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/UI/Save Slot.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Plugins/FMOD/platforms/html5/lib/3.1.39/libfmodstudio.a.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Plugins/FMOD/platforms/html5/lib/3.1.39/libfmodstudio.a.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Plugins/FMOD/platforms/linux/lib/x86_64/libfmodstudioL.so.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Plugins/FMOD/platforms/linux/lib/x86_64/libfmodstudioL.so.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Plugins/FMOD/platforms/win/lib/arm64/fmodstudio.dll.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Plugins/FMOD/platforms/win/lib/arm64/fmodstudio.dll.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Plugins/FMOD/platforms/win/lib/x86/fmodstudioL.dll.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Plugins/FMOD/platforms/win/lib/x86/fmodstudioL.dll.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Art/UI/Phone/1x/PlayerResponseBubble.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/UI/Phone/1x/PlayerResponseBubble.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Plugins/FMOD/Cache/Editor/FMODStudioCache.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Plugins/FMOD/Cache/Editor/FMODStudioCache.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/DialogueCanvas - Clean.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/DialogueCanvas - Clean.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Credits.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Credits.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Locations/Green.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Locations/Green.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Friends/Friend Chip.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Friends/Friend Chip.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Friends/Friend Thread Button.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Friends/Friend Thread Button.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Friends/Map Friend Location.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Friends/Map Friend Location.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/UI/NPC Speech Bubble.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/UI/NPC Speech Bubble.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/UI/Player Response Bubble.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/UI/Player Response Bubble.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/UI/Smart Phone.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/UI/Smart Phone.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Resources/Stages/Stage Route Index.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Resources/Stages/Stage Route Index.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Locations/Apartment.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Locations/Apartment.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Locations/Dining Hall.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Locations/Dining Hall.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Locations/Home.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Locations/Home.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Locations/Lecture Hall.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Locations/Lecture Hall.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Locations/Library.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Locations/Library.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Main.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Main.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Nodes/KeyboardEntry.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Nodes/KeyboardEntry.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/URPDefaultResources/High.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/URPDefaultResources/High.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/URPDefaultResources/Low.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/URPDefaultResources/Low.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/URPDefaultResources/Medium.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/URPDefaultResources/Medium.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/URPDefaultResources/Ultra.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/URPDefaultResources/Ultra.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/URPDefaultResources/Very High.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/URPDefaultResources/Very High.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/URPDefaultResources/Very Low.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/URPDefaultResources/Very Low.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/UniversalRenderPipelineGlobalSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UniversalRenderPipelineGlobalSettings.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Packages/packages-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/packages-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/FMODAudioManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/FMODAudioManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/GameAudioSettings.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/GameAudioSettings.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Menu/Quit.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Menu/Quit.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Phone/FriendChip.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Phone/FriendChip.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Phone/FriendsView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Phone/FriendsView.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Phone/LocationButton.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Phone/LocationButton.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Phone/MapView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Phone/MapView.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Phone/Phone.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Phone/Phone.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Phone/TextThreadPanel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Phone/TextThreadPanel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Simulation/AudioMenuChecks.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Simulation/AudioMenuChecks.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/fmod_editor.log" beforeDir="false" afterPath="$PROJECT_DIR$/fmod_editor.log" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

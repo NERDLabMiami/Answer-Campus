@@ -47,6 +47,9 @@ namespace AnswerCampus.Simulation
         public static IEnumerator Volume()
         {
             yield return new WaitUntil(() => RuntimeManager.HaveAllBanksLoaded);
+            float limit = Time.realtimeSinceStartup + 20;
+            while (GameAudioSettings.StartupFade < 1 && Time.realtimeSinceStartup < limit) yield return null;
+            Check(GameAudioSettings.StartupFade == 1, "audio fades in at launch");
             float master = GameAudioSettings.Master, music = GameAudioSettings.Music, effects = GameAudioSettings.Effects;
             try
             {
@@ -55,6 +58,12 @@ namespace AnswerCampus.Simulation
                 GameAudioSettings.Effects = .75f;
                 CheckVolumes();
                 Check(Mathf.Approximately(AudioListener.volume, .5f), "Unity audio follows master");
+
+                GameAudioSettings.StartupFade = .5f;
+                Check(Mathf.Approximately(BusVolume(GameAudioSettings.MasterBus), .25f), "fade scales the master bus");
+                Check(Mathf.Approximately(GameAudioSettings.Master, .5f), "fade leaves the setting alone");
+                GameAudioSettings.StartupFade = 1;
+                CheckVolumes();
 
                 GameAudioSettings.Muted = true;
                 Check(BusVolume(GameAudioSettings.MasterBus) == 0, "mute silences FMOD");
@@ -68,6 +77,7 @@ namespace AnswerCampus.Simulation
             }
             finally
             {
+                GameAudioSettings.StartupFade = 1;
                 GameAudioSettings.Muted = false;
                 GameAudioSettings.Master = master;
                 GameAudioSettings.Music = music;

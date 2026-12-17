@@ -7,7 +7,11 @@ namespace VNEngine
     {
         public void Quit_Application()
         {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false; // Application.Quit does nothing in the editor
+#else
             Application.Quit();
+#endif
         }
     }
 }

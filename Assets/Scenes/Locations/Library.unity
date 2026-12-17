@@ -5923,9 +5923,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 4900000, guid: 42c8d92c1666d47f28119637e970079d, type: 3}
     - target: {fileID: 4611927579271134984, guid: e31b2cd2dafdc49129455683f491ef13, type: 3}
+      propertyPath: maxWordAttempts
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4611927579271134984, guid: e31b2cd2dafdc49129455683f491ef13, type: 3}
       propertyPath: conversationManager
       value: 
       objectReference: {fileID: 1989227523}
+    - target: {fileID: 4611927579271134984, guid: e31b2cd2dafdc49129455683f491ef13, type: 3}
+      propertyPath: defaultGroupStrikePool
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4611927579479499581, guid: e31b2cd2dafdc49129455683f491ef13, type: 3}
       propertyPath: m_Camera
       value: 

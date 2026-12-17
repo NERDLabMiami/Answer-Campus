@@ -59038,12 +59038,24 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4611927580146391923, guid: e31b2cd2dafdc49129455683f491ef13, type: 3}
+      propertyPath: m_text
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4611927580146391923, guid: e31b2cd2dafdc49129455683f491ef13, type: 3}
       propertyPath: m_fontSize
       value: 320
       objectReference: {fileID: 0}
     - target: {fileID: 4611927580146391923, guid: e31b2cd2dafdc49129455683f491ef13, type: 3}
       propertyPath: m_fontSizeBase
       value: 320
+      objectReference: {fileID: 0}
+    - target: {fileID: 4611927580146391925, guid: e31b2cd2dafdc49129455683f491ef13, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -170
+      objectReference: {fileID: 0}
+    - target: {fileID: 4611927580146391925, guid: e31b2cd2dafdc49129455683f491ef13, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -14,6 +14,10 @@ public class FriendsView : MonoBehaviour
     public TextThreadPanel threadPanel;      // Right-side thread panel to show history & quick replies
     public TextMeshProUGUI emptyLabel;       // Shown when the friends list is empty
 
+    [Header("Header Buttons")]
+    public GameObject backButton;            // Returns to the list; only shown inside a thread
+    public GameObject closeButton;           // Closes the phone; hidden inside a thread
+
     [Header("Data Mapping")]
 
     public ProfilePicture[] profiles;        // Character -> Sprite mapping (same struct used in TextMessageList)
@@ -94,7 +98,7 @@ public class FriendsView : MonoBehaviour
     public void ShowList()
     {
         if (listRoot.gameObject) listRoot.gameObject.SetActive(true);
-        if (threadPanel)   threadPanel.Hide();
+        HideThread();
     }
 
     private void ShowThread(Character who)
@@ -103,6 +107,17 @@ public class FriendsView : MonoBehaviour
         // The panel marks messages read as it shows them.
         if (threadPanel)   threadPanel.Show(who);
         headerText.text = who.ToString();
+        SetInThread(true);
     }
-    public void HideThread() { if (threadPanel) threadPanel.Hide(); }
+    public void HideThread()
+    {
+        if (threadPanel) threadPanel.Hide();
+        SetInThread(false);
+    }
+
+    private void SetInThread(bool inThread)
+    {
+        if (backButton) backButton.SetActive(inThread);
+        if (closeButton) closeButton.SetActive(!inThread);
+    }
 }

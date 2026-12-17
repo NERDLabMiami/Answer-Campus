@@ -16,6 +16,7 @@ public static class GameAudioSettings
     public static event System.Action Changed;
 
     private static bool _muted;
+    private static float _startupFade = 1f;
 
     public static float Master  { get => Get(MasterKey);  set => Set(MasterKey, value); }
     public static float Music   { get => Get(MusicKey);   set => Set(MusicKey, value); }
@@ -25,6 +26,13 @@ public static class GameAudioSettings
     {
         get => _muted;
         set { _muted = value; Apply(); }
+    }
+
+    /// Scales the output while the game's audio fades in at launch; the player's settings are unaffected.
+    public static float StartupFade
+    {
+        get => _startupFade;
+        set { _startupFade = Mathf.Clamp01(value); ApplyMaster(); }
     }
 
     private static float Get(string key) => Mathf.Clamp01(PlayerPrefs.GetFloat(key, 1f));
@@ -37,18 +45,24 @@ public static class GameAudioSettings
 
     public static void Apply()
     {
-        float master = _muted ? 0f : Master;
-        AudioListener.volume = master;
+        ApplyMaster();
 
         // Before the banks load there are no buses yet; FMODAudioManager applies again once they have
         if (RuntimeManager.HaveAllBanksLoaded)
         {
-            SetBus(MasterBus, master);
             SetBus(MusicBus, Music);
             SetBus(EffectsBus, Effects);
         }
 
         Changed?.Invoke();
+    }
+
+    private static void ApplyMaster()
+    {
+        float master = _muted ? 0f : Master * _startupFade;
+        AudioListener.volume = master;
+        if (RuntimeManager.HaveAllBanksLoaded)
+            SetBus(MasterBus, master);
     }
 
     private static void SetBus(string path, float volume)

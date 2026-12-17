@@ -32,6 +32,7 @@ public class FMODAudioManager : MonoBehaviour
     public enum MusicPhase { Opening, Conflict, Resolution } // order matches the FMOD "Phase" labels
     private const string DrumsParameter = "CharacterDrumSelection";
     private const string PhaseParameter = "Phase";
+    private const float StartupFadeDuration = 1.5f;
     private EventReference _locationMusicEvent;
     private bool _inConversationMusic;
     private MusicPhase _phase;
@@ -347,12 +348,23 @@ public class FMODAudioManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(this.gameObject);
+
+        // Silence the buses before any scene starts its music; Start fades them in
+        GameAudioSettings.StartupFade = 0f;
+        GameAudioSettings.Apply();
     }
 
     private IEnumerator Start()
     {
         yield return new WaitUntil(() => RuntimeManager.HaveAllBanksLoaded);
         GameAudioSettings.Apply();
+
+        while (GameAudioSettings.StartupFade < 1f)
+        {
+            yield return null;
+            // Capped so that a slow first frame can't skip the fade
+            GameAudioSettings.StartupFade += Mathf.Min(Time.unscaledDeltaTime, .05f) / StartupFadeDuration;
+        }
     }
 
     public void StopAllAudio(float fadeDuration = 1f)

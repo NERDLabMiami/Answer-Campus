@@ -60,7 +60,11 @@ public class FriendChip : MonoBehaviour
     // Optional convenience for overflow chips like "+3"
     public void BindOverflow(int extraCount)
     {
-        if (friendName) friendName.text = $"+{extraCount}";
+        if (friendName)
+        {
+            friendName.text = $"+{extraCount}";
+            friendName.gameObject.SetActive(true); // off by default: normal chips are portrait-only
+        }
         if (icon)
         {
             icon.enabled = false;

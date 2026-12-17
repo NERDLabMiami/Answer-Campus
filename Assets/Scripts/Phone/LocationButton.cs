@@ -9,6 +9,7 @@ public class LocationButton : MonoBehaviour
     [Header("UI")]
     public Button button;                     // assign the Button on this prefab
     public TextMeshProUGUI locationName;      // the location label
+    public Image locationImage;               // the location's map art
     public Transform friendsRoot;             // container for chips (Horizontal/Wrap layout)
 
     [Header("Prefabs")]
@@ -37,9 +38,14 @@ public class LocationButton : MonoBehaviour
     /// <summary>
     /// Configure this button for a location and populate friend chips.
     /// </summary>
-    public void Bind(string locName, List<Character> friends, Action onClick)
+    public void Bind(string locName, List<Character> friends, Sprite mapIcon, Action onClick)
     {
         if (locationName) locationName.text = locName;
+        if (locationImage)
+        {
+            locationImage.sprite = mapIcon;
+            locationImage.enabled = mapIcon != null;
+        }
 
         // Clear chips
         if (friendsRoot)
