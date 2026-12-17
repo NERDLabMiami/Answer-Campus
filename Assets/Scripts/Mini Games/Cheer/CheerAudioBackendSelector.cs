@@ -16,13 +16,23 @@ public class CheerAudioBackendSelector : MonoBehaviour
 
     // Resolved backend instance
     public ICheerAudioBackend Backend { get; private set; }
+    void OnEnable()  => GameAudioSettings.Changed += ApplyVolume;
+    void OnDisable() => GameAudioSettings.Changed -= ApplyVolume;
+
+    // Master volume is handled by the AudioListener
+    private void ApplyVolume()
+    {
+        crowdSource.volume     = GameAudioSettings.Effects;
+        countdownSource.volume = GameAudioSettings.Effects;
+        cheerSource.volume     = GameAudioSettings.Music;
+    }
+
     private void ConfigureSource(AudioSource s, bool loop)
     {
         s.playOnAwake = false;
         s.loop = loop;
 
         s.mute = false;
-        s.volume = 1f;
 
         s.spatialBlend = 0f;                 // 2D audio
         s.dopplerLevel = 0f;
@@ -129,5 +139,6 @@ public class CheerAudioBackendSelector : MonoBehaviour
         ConfigureSource(crowdSource, true);
         ConfigureSource(cheerSource, false);
         ConfigureSource(countdownSource, false);
+        ApplyVolume();
     }
 }

@@ -6761,18 +6761,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7387282742742985744, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7387282742742985744, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7387282742742994762, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 44.1
-      objectReference: {fileID: 0}
     - target: {fileID: 7387282742742999960, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -6793,26 +6781,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -202
       objectReference: {fileID: 0}
-    - target: {fileID: 7387282742743006202, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7387282742743006202, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7387282742743006202, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7387282742743006202, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 7387282742743006202, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 19.09
-      objectReference: {fileID: 0}
     - target: {fileID: 7387282742743039208, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
       propertyPath: m_SizeDelta.x
       value: -19.000002
@@ -6828,42 +6796,6 @@ PrefabInstance:
     - target: {fileID: 7387282742743039208, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 2.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7387282742757069994, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7387282742757069994, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 7387282742757069994, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: set_volume
-      objectReference: {fileID: 0}
-    - target: {fileID: 7387282742757069994, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: UnityEngine.AudioListener, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 7387282742757069994, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 7387282742757087964, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 7387282742757087964, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
-      propertyPath: m_Color.b
-      value: 0.5566038
-      objectReference: {fileID: 0}
-    - target: {fileID: 7387282742757087964, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
-      propertyPath: m_Color.g
-      value: 0.5566038
-      objectReference: {fileID: 0}
-    - target: {fileID: 7387282742757087964, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
-      propertyPath: m_Color.r
-      value: 0.5566038
       objectReference: {fileID: 0}
     - target: {fileID: 7387282742757105236, guid: 0cddcc69403259b4594a4bf391a169e7, type: 3}
       propertyPath: m_Enabled

@@ -1,60 +1,39 @@
 using UnityEngine;
-using System.Collections;
+using FMODUnity;
 
 namespace VNEngine
 {
-    // Sets the looping background music that's currently playing
-    // This node must have a child object with an Audio Source so that the child
-    // can be moved to be a child of MusicManager
+    // Plays special music for a conversation in place of the location's soundtrack and drums.
+    // Use one node to start a theme, more nodes with the same theme to move it to another phase, and
+    // one set to Return To Location Music if the location's music should come back afterwards.
+    // Leaving the scene ends the theme by itself.
     public class SetMusicNode : Node
     {
-        public bool fadeOutPreviousMusic;
-        public float fadeOutTime = 1.0f;
+        public enum MusicAction { PlayTheme, ReturnToLocationMusic }
 
-        public AudioClip new_music;
+        public MusicAction action = MusicAction.PlayTheme;
+
+        [Tooltip("An FMOD event under Conversation/. Only used by Play Theme.")]
+        public EventReference theme;
+        [Tooltip("Which loop of the theme to play. Only used by Play Theme.")]
+        public FMODAudioManager.MusicPhase phase = FMODAudioManager.MusicPhase.Opening;
+
+        [Tooltip("Seconds the previous music takes to fade out. Changing phase within a theme uses the fades set up in FMOD.")]
+        public float fadeOutTime = 1.0f;
 
         public override void Run_Node()
         {
-            if (new_music == null || new_music == AudioManager.audio_manager.background_music_audio_source.clip)
+            if (FMODAudioManager.Instance != null)
             {
-                SaveManager.RemoveSaveFeature(AudioManager.audio_manager.background_music_audio_source.gameObject);
-                Finish_Node();
-                return;
+                if (action == MusicAction.ReturnToLocationMusic)
+                    FMODAudioManager.Instance.StopConversationMusic(fadeOutTime);
+                else if (theme.IsNull)
+                    Debug.LogWarning("Set Music node has no theme", gameObject);
+                else
+                    FMODAudioManager.Instance.PlayConversationMusic(theme, phase, fadeOutTime);
             }
 
-            SaveManager.SetSaveFeature(this, AudioManager.audio_manager.background_music_audio_source.gameObject);
-
-            if (fadeOutPreviousMusic && AudioManager.audio_manager.background_music_audio_source.isPlaying)
-            {
-                // Fade out the previous background music for a smooth transition
-                StartCoroutine(AudioManager.audio_manager.Fade_Out_Music(fadeOutTime));
-                StartCoroutine(Wait(fadeOutTime));  // Wait, then add our background music
-            }
-            else
-            {
-                // If not fading out the previous background music, move the Child of this object that has the AudioSource
-                // to be the child of MusicManager and have it play the AudioSource
-                AudioManager.audio_manager.Set_Music(new_music);
-                Finish_Node();
-            }
-        }
-
-
-        // Waits a number of seconds before adding and playing the music. Allows the background music to fade out properly
-        // before moving on.
-        public IEnumerator Wait(float seconds)
-        {
-            yield return new WaitForSeconds(seconds);
-            AudioManager.audio_manager.Set_Music(new_music);
             Finish_Node();
-        }
-
-
-        public override void Finish_Node()
-        {
-            StopAllCoroutines();
-
-            base.Finish_Node();
         }
     }
 }

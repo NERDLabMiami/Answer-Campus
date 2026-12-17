@@ -47,7 +47,7 @@ public class SaveProgress : MonoBehaviour
         // Week stat and no PlayerPrefs checkpoint, silently resuming the previous
         // playthrough's end-of-game state instead of starting Move-In Day/Orientation.
         StatsManager.Clear_All_Stats();
-        PlayerPrefs.DeleteAll();
+        GameAudioSettings.DeleteAllPrefsExceptVolume();
         SaveManager.DeleteAllSaves();
     }
 

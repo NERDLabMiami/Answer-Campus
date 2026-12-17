@@ -20,14 +20,23 @@ public class FMODAudioManager : MonoBehaviour
     private AudioSource audioSource;
     [System.NonSerialized] public FMOD.Studio.EventInstance currentMusic;
     [System.NonSerialized] public FMOD.Studio.EventInstance currentAmbient;
-    private Guid _currentMusicGuid;
+    private Guid _currentMusicGuid;          // what should be playing
+    private Guid _currentMusicInstanceGuid;  // what currentMusic is an instance of
     private Guid _currentAmbientGuid;
 
-    private Coroutine currentFadeOut;
-    private EventInstance nextMusicToPlay;
     private EventReference _currentMusicEvent;
     private EventReference _savedMusicEvent;
     private bool _hasSavedMusic;
+
+    // Conversation music temporarily takes the place of the location's music (soundtrack and drums)
+    public enum MusicPhase { Opening, Conflict, Resolution } // order matches the FMOD "Phase" labels
+    private const string DrumsParameter = "CharacterDrumSelection";
+    private const string PhaseParameter = "Phase";
+    private EventReference _locationMusicEvent;
+    private bool _inConversationMusic;
+    private MusicPhase _phase;
+    private int _drumSet;
+    private bool _changingMusic; // waiting for the previous music to fade out
 
     private Coroutine currentMusicCoroutine;
     private List<EventInstance> allCreatedInstances = new();
@@ -58,18 +67,79 @@ public class FMODAudioManager : MonoBehaviour
     {
         if (evt.IsNull) return;
 
-        if (_currentMusicGuid == evt.Guid && currentMusic.isValid())
+        // The location's music waits its turn until the conversation music ends
+        if (_inConversationMusic)
+        {
+            _locationMusicEvent = evt;
+            return;
+        }
+
+        SwitchMusic(evt, fadeDuration);
+    }
+
+    private void SwitchMusic(EventReference evt, float fadeDuration)
+    {
+        // The second check covers a transition that is still fading out the previous music
+        if (_currentMusicGuid == evt.Guid && (currentMusic.isValid() || _changingMusic))
             return;
 
         _currentMusicGuid = evt.Guid;
         _currentMusicEvent = evt;
 
-        // IMPORTANT: if you adopted StopAllAudio() earlier, do NOT nuke ambient here
-        // unless you explicitly want music to always kill ambient.
         if (currentMusicCoroutine != null)
             StopCoroutine(currentMusicCoroutine);
 
+        _changingMusic = true;
         currentMusicCoroutine = StartCoroutine(TransitionToNewMusic(evt, fadeDuration));
+    }
+
+    /// Replaces the location's soundtrack and drums with a theme, or, if that theme is already
+    /// playing, crossfades to another phase of it. Ambience is left alone.
+    public void PlayConversationMusic(EventReference theme, MusicPhase phase, float fadeDuration = 1f)
+    {
+        if (theme.IsNull) return;
+
+        if (!_inConversationMusic)
+        {
+            _locationMusicEvent = _currentMusicEvent;
+            _inConversationMusic = true;
+        }
+
+        _phase = phase;
+        if (_currentMusicInstanceGuid == theme.Guid && currentMusic.isValid())
+            currentMusic.setParameterByName(PhaseParameter, (int)phase);
+
+        SwitchMusic(theme, fadeDuration);
+    }
+
+    /// Ends the conversation music and brings back the location's soundtrack and drums.
+    public void StopConversationMusic(float fadeDuration = 1f)
+    {
+        if (!_inConversationMusic) return;
+        _inConversationMusic = false;
+
+        if (_locationMusicEvent.IsNull)
+            FadeOutMusic(fadeDuration);
+        else
+            SwitchMusic(_locationMusicEvent, fadeDuration);
+    }
+
+    // Nothing is playing any more, so the next PlayMusic must start even if it is the same event
+    private void ForgetMusic()
+    {
+        if (currentMusicCoroutine != null)
+        {
+            StopCoroutine(currentMusicCoroutine);
+            currentMusicCoroutine = null;
+        }
+        currentMusic = default;
+        _currentMusicGuid = Guid.Empty;
+        _currentMusicInstanceGuid = Guid.Empty;
+        _currentMusicEvent = default;
+        _locationMusicEvent = default;
+        _inConversationMusic = false;
+        _changingMusic = false;
+        _drumSet = 0;
     }
 
     public void PushMusic(EventReference evt, float fadeDuration = 1f)
@@ -189,68 +259,56 @@ public class FMODAudioManager : MonoBehaviour
         return inst;
     }
 
-    public void StopCurrent(bool allowFadeOut = true)
+    public void StopCurrent(bool allowFadeOut = true) => StopMusic(allowFadeOut);
+
+    // Fades use unscaled time so they still finish while the game is paused
+    private IEnumerator TransitionToNewMusic(EventReference newEvent, float fadeDuration)
     {
         if (currentMusic.isValid())
         {
-            currentMusic.stop(allowFadeOut ? STOP_MODE.ALLOWFADEOUT : STOP_MODE.IMMEDIATE);
-            currentMusic.release();
-            currentMusic = default;
-        }
-    }
-    private IEnumerator TransitionToNewMusic(EventReference newEventName, float fadeDuration)
-    {
-        // Fade out current music
-        if (currentMusic.isValid())
-        {
-            currentMusic.getVolume(out float startVolume);
+            var outgoing = currentMusic;
+            outgoing.getVolume(out float startVolume);
             float timer = 0f;
 
             while (timer < fadeDuration)
             {
-                timer += Time.deltaTime;
-                float volume = Mathf.Lerp(startVolume, 0, timer / fadeDuration);
-                currentMusic.setVolume(volume);
+                timer += Time.unscaledDeltaTime;
+                outgoing.setVolume(Mathf.Lerp(startVolume, 0, timer / fadeDuration));
                 yield return null;
             }
 
-            currentMusic.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
-            currentMusic.release();
+            outgoing.stop(STOP_MODE.ALLOWFADEOUT);
+            outgoing.release();
         }
 
-        // Now start new music
-        currentMusic = FMODUnity.RuntimeManager.CreateInstance(newEventName);
+        currentMusic = RuntimeManager.CreateInstance(newEvent);
+        _currentMusicInstanceGuid = newEvent.Guid;
         allCreatedInstances.Add(currentMusic);
-        currentMusic.setVolume(1f);
+
+        // Set before starting so the right loop or drums play from the first beat. An event without
+        // the parameter ignores it.
+        if (_inConversationMusic)
+            currentMusic.setParameterByName(PhaseParameter, (int)_phase);
+        else
+            currentMusic.setParameterByName(DrumsParameter, _drumSet);
+
         currentMusic.start();
-    }
-    
-    public void PlayAmbient(EventReference eventName)
-    {
-        if (currentAmbient.isValid())
-        {
-            currentAmbient.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
-            currentAmbient.release();
-        }
-        currentAmbient = FMODUnity.RuntimeManager.CreateInstance(eventName);
-        currentAmbient.start();
-        allCreatedInstances.Add(currentAmbient);
+        _changingMusic = false;
     }
 
     public void FadeOutMusic(float duration)
     {
         if (currentMusic.isValid())
-        {
             StartCoroutine(FadeOutAndStop(currentMusic, duration));
-        }
+        ForgetMusic();
     }
 
     public void FadeOutAmbient(float duration)
     {
         if (currentAmbient.isValid())
-        {
             StartCoroutine(FadeOutAndStop(currentAmbient, duration));
-        }
+        currentAmbient = default;
+        _currentAmbientGuid = Guid.Empty;
     }
     private IEnumerator FadeOutAndStop(FMOD.Studio.EventInstance instance, float duration)
     {
@@ -259,7 +317,7 @@ public class FMODAudioManager : MonoBehaviour
 
         while (timer < duration)
         {
-            timer += Time.deltaTime;
+            timer += Time.unscaledDeltaTime;
             float newVol = Mathf.Lerp(startVolume, 0, timer / duration);
             instance.setVolume(newVol);
             yield return null;
@@ -290,33 +348,27 @@ public class FMODAudioManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(this.gameObject);
     }
+
+    private IEnumerator Start()
+    {
+        yield return new WaitUntil(() => RuntimeManager.HaveAllBanksLoaded);
+        GameAudioSettings.Apply();
+    }
+
     public void StopAllAudio(float fadeDuration = 1f)
     {
-        if (currentMusicCoroutine != null)
-        {
-            StopCoroutine(currentMusicCoroutine);
-            currentMusicCoroutine = null;
-        }
-
-        if (currentMusic.isValid())
-        {
-            StartCoroutine(FadeOutAndStop(currentMusic, fadeDuration));
-            currentMusic = default;
-        }
-
-        if (currentAmbient.isValid())
-        {
-            StartCoroutine(FadeOutAndStop(currentAmbient, fadeDuration));
-            currentAmbient = default;
-        }
+        FadeOutMusic(fadeDuration);
+        FadeOutAmbient(fadeDuration);
     }
 
+    // Remembered, so it also applies to music that is still waiting for the previous track to fade
     public void SetDrums(int drumSet)
     {
-        currentMusic.setParameterByName("CharacterDrumSelection", drumSet);
-
+        _drumSet = drumSet;
+        if (currentMusic.isValid() && !_inConversationMusic)
+            currentMusic.setParameterByName(DrumsParameter, drumSet);
     }
-   
+
     public void PlayOneShot(EventReference evt, string paramName = null, float paramValue = 0f)
     {
         if (evt.IsNull) { Debug.LogWarning("[FMOD] PlayOneShot NULL"); return; }
@@ -400,11 +452,7 @@ public class FMODAudioManager : MonoBehaviour
         {
             currentMusic.stop(allowFadeOut ? STOP_MODE.ALLOWFADEOUT : STOP_MODE.IMMEDIATE);
             currentMusic.release();
-            currentMusic = default;  // <—
         }
+        ForgetMusic();
     }
-
-
-
 }
-

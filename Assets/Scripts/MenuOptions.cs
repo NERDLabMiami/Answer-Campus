@@ -36,8 +36,7 @@ public class MenuOptions : MonoBehaviour
         // VNEngine.SaveManager also writes its own files straight to disk, entirely
         // separate from PlayerPrefs, so those need clearing too for a genuinely fresh start.
         StatsManager.Clear_All_Stats();
-        PlayerPrefs.DeleteAll();
-        PlayerPrefs.Save();
+        GameAudioSettings.DeleteAllPrefsExceptVolume();
         SaveManager.DeleteAllSaves();
     }
 
@@ -53,7 +52,9 @@ public class MenuOptions : MonoBehaviour
         LoadScene(sceneToLoad);
     }
     // Abandons the current conversation and returns to Home; stats revert to when the player left.
-    public void QuitToHome()
+    public void QuitToHome() => AbandonConversationToHome();
+
+    public static void AbandonConversationToHome()
     {
         HomeCutsceneController.RestoreDepartureSnapshot();
         LocationRouter.Go("Home");

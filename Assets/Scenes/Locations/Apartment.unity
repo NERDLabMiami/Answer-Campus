@@ -53124,12 +53124,24 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 11427038, guid: 05eddae6a7ea19a4db7b140e5865f0ca, type: 3}
-      propertyPath: new_music
-      value: 
-      objectReference: {fileID: 8300000, guid: c71921b65b7fd4a4f859efe6b68975bc, type: 3}
+      propertyPath: theme.Path
+      value: event:/Conversation/Exploration
+      objectReference: {fileID: 0}
     - target: {fileID: 11427038, guid: 05eddae6a7ea19a4db7b140e5865f0ca, type: 3}
-      propertyPath: fadeOutPreviousMusic
-      value: 1
+      propertyPath: theme.Guid.Data1
+      value: -879773809
+      objectReference: {fileID: 0}
+    - target: {fileID: 11427038, guid: 05eddae6a7ea19a4db7b140e5865f0ca, type: 3}
+      propertyPath: theme.Guid.Data2
+      value: 1292793321
+      objectReference: {fileID: 0}
+    - target: {fileID: 11427038, guid: 05eddae6a7ea19a4db7b140e5865f0ca, type: 3}
+      propertyPath: theme.Guid.Data3
+      value: -481362278
+      objectReference: {fileID: 0}
+    - target: {fileID: 11427038, guid: 05eddae6a7ea19a4db7b140e5865f0ca, type: 3}
+      propertyPath: theme.Guid.Data4
+      value: 1665039382
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

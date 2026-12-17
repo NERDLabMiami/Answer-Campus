@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{b0dba0be-e4b0-44ca-a167-980933e54df2}">
 		<property name="assetPath">
-			<value>Lo-Fi Track 2.wav</value>
+			<value>Loop - Afternoon.wav</value>
 		</property>
 		<property name="isStreaming">
 			<value>true</value>

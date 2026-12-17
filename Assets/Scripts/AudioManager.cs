@@ -12,7 +12,6 @@ namespace VNEngine
         public AudioSource voice_audio_source;    // Audio source playing the talking of the voice actors
         public AudioSource ambience_audio_source;   // Rain falling, city streets, vague murmuring. Allows an extra layer of sounds to be used in addition to background_music
 
-        bool muted = false;     // If muted, NO audio will play
         public GameObject sound_effect_prefab;  // Must be an object with an audiosource, and necessary for PlaySoundEffect nodes
 
         // Volume controls
@@ -40,10 +39,9 @@ namespace VNEngine
         void Start()
         {
             // Load player preferences
-            Master_Volume_Changed(PlayerPrefs.GetFloat("MasterVolume", 1));
+            GameAudioSettings.Changed += ReadSettings;
             Voice_Volume_Changed(PlayerPrefs.GetFloat("VoiceVolume", 1));
-            Music_Volume_Changed(PlayerPrefs.GetFloat("MusicVolume", 1));
-            Effects_Volume_Changed(PlayerPrefs.GetFloat("EffectsVolume", 1));
+            GameAudioSettings.Apply();
 
             // Set sliders
             if (Master_Volume_Slider)
@@ -54,6 +52,22 @@ namespace VNEngine
                 Voice_Volume_Slider.value = voice_volume;
             if (Effects_Volume_Slider)
                 Effects_Volume_Slider.value = effects_volume;
+        }
+
+
+        void OnDestroy()
+        {
+            GameAudioSettings.Changed -= ReadSettings;
+        }
+
+        // GameAudioSettings owns the volumes; keep this scene's Unity audio in step with it
+        private void ReadSettings()
+        {
+            master_volume = GameAudioSettings.Master;
+            music_volume = GameAudioSettings.Music;
+            effects_volume = GameAudioSettings.Effects;
+            background_music_audio_source.volume = music_volume;
+            ambience_audio_source.volume = effects_volume;
         }
 
 
@@ -97,7 +111,7 @@ namespace VNEngine
         {
             ambience_audio_source.clip = new_music;
             ambience_audio_source.loop = true;
-            ambience_audio_source.volume = music_volume;
+            ambience_audio_source.volume = effects_volume;
             ambience_audio_source.Play();
         }
 
@@ -105,14 +119,7 @@ namespace VNEngine
         // Toggles the muting of ALL audio in the scene
         public void Toggle_Audio_Muting()
         {
-            Debug.Log("Toggling audio muting");
-
-            if (!muted)
-                AudioListener.volume = 0;
-            else
-                AudioListener.volume = master_volume;
-
-            muted = !muted;
+            GameAudioSettings.Muted = !GameAudioSettings.Muted;
         }
 
 
@@ -159,12 +166,7 @@ namespace VNEngine
         // Volume options managed by the sliders in the pause menu
         public void Master_Volume_Changed(float new_volume)
         {
-            master_volume = new_volume;
-
-            // Change the audio listener's volume
-            AudioListener.volume = master_volume;
-
-            SavePlayerPreference("MasterVolume", new_volume);
+            GameAudioSettings.Master = new_volume;
         }
         public void Voice_Volume_Changed(float new_volume)
         {
@@ -181,16 +183,11 @@ namespace VNEngine
         }
         public void Music_Volume_Changed(float new_volume)
         {
-            music_volume = new_volume;
-            background_music_audio_source.volume = new_volume;
-            ambience_audio_source.volume = new_volume;
-
-            SavePlayerPreference("MusicVolume", new_volume);
+            GameAudioSettings.Music = new_volume;
         }
         public void Effects_Volume_Changed(float new_volume)
         {
-            effects_volume = new_volume;
-            SavePlayerPreference("EffectsVolume", new_volume);
+            GameAudioSettings.Effects = new_volume;
         }
 
 

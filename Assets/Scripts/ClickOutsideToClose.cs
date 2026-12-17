@@ -18,6 +18,19 @@ public class ClickOutsideToClose : MonoBehaviour,
     private bool dragged = false;
     private int activePointerId = -10; // -1 for mouse, >=0 for touch
 
+    // Lets Escape close a panel without the same press also opening the in-game menu
+    private static int openCount;
+    private static int lastClosedFrame = -1;
+    public static bool AnyOpenThisFrame => openCount > 0 || lastClosedFrame == Time.frameCount;
+
+    void OnEnable() => openCount++;
+
+    void OnDisable()
+    {
+        openCount--;
+        lastClosedFrame = Time.frameCount;
+    }
+
     void Update()
     {
         // Allow Escape to close (desktop)
@@ -64,7 +77,7 @@ public class ClickOutsideToClose : MonoBehaviour,
     private void Close()
     {
         // Deactivate the modal root
-        rootObjectToClose.SetActive(false);
+        (rootObjectToClose != null ? rootObjectToClose : gameObject).SetActive(false);
 
         // Optionally resume VNEngine waiting nodes
         if (ContinueConversationOnClick)

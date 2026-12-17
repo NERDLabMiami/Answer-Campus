@@ -67,20 +67,11 @@ namespace VNEngine
 
 public override void Run_Node()
 {
-    // --- Audio bootstrap (unchanged) ---
-    string audioKey = $"AudioStarted - {currentSceneName}";
-    if (!StatsManager.Get_Boolean_Stat(audioKey))
+    // --- Audio bootstrap (does nothing if this location's audio is already playing) ---
+    if (FMODAudioManager.Instance != null)
     {
-        StatsManager.Set_Boolean_Stat(audioKey, true);
-
-        if (FMODAudioManager.Instance != null)
-        {
-            if (!musicFMODEventName.IsNull)
-                FMODAudioManager.Instance.PlayMusic(musicFMODEventName);
-
-            if (!ambientFMODEventName.IsNull)
-                FMODAudioManager.Instance.PlayAmbient(ambientFMODEventName);
-        }
+        FMODAudioManager.Instance.PlayMusic(musicFMODEventName);
+        FMODAudioManager.Instance.PlayAmbient(ambientFMODEventName);
     }
 
     int currentWeek = Mathf.RoundToInt(StatsManager.Get_Numbered_Stat("Week"));

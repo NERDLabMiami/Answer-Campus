@@ -203,6 +203,10 @@ namespace VNEngine
 
             super_speed_delay -= Time.deltaTime * Time.timeScale;
 
+            // The menu is open, so the keys belong to it
+            if (Pause.BlocksDialogueInput)
+                return;
+
             // Check for user input
 
             // If the user is holding down any of the below buttons, make it go SUPER FAST

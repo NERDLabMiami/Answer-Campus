@@ -474,9 +474,7 @@ namespace VNEngine
             Undo.RegisterCreatedObjectUndo(go, "Create " + go.name);    // Register the creation in the undo system
             Selection.activeObject = go;
 
-            go.AddComponent<SetMusicNode>();
-            go.GetComponent<SetMusicNode>().fadeOutPreviousMusic = true;
-            go.GetComponent<SetMusicNode>().fadeOutTime = 5.0f;
+            go.AddComponent<FadeOutMusicNode>();
         }
 
 

@@ -26,6 +26,9 @@ namespace VNEngine
                 Debug.Log("Key not specified for LocalizeTextElement", this.gameObject);
             }
 
+            // Scenes without a dialogue canvas (main menu, Home) keep the text set in the editor
+            if (UIManager.ui_manager == null) return;
+
             string translated_text = UIManager.ui_manager.Get_Localized_UI_Entry(Key);
 
             if (!string.IsNullOrEmpty(translated_text))

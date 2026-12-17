@@ -16728,10 +16728,6 @@ PrefabInstance:
       value: Come by the apartments and meet some people!
       objectReference: {fileID: 0}
     - target: {fileID: -5143952188114400212, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
-      propertyPath: textMessage.closedByCharacter
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: -5143952188114400212, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
       propertyPath: textMessage.from
       value: 1
       objectReference: {fileID: 0}
@@ -16746,6 +16742,10 @@ PrefabInstance:
     - target: {fileID: -5143952188114400212, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
       propertyPath: textMessage.unlockWeek
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -5143952188114400212, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: textMessage.closedByCharacter
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -5143952188114400212, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
       propertyPath: textMessage.quickReplies.Array.size
@@ -29173,12 +29173,24 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 11427038, guid: 05eddae6a7ea19a4db7b140e5865f0ca, type: 3}
-      propertyPath: new_music
-      value: 
-      objectReference: {fileID: 8300000, guid: dc5e43cdd7130b7468fa61b6c3ea7cda, type: 3}
+      propertyPath: theme.Path
+      value: event:/Conversation/Adventure
+      objectReference: {fileID: 0}
     - target: {fileID: 11427038, guid: 05eddae6a7ea19a4db7b140e5865f0ca, type: 3}
-      propertyPath: fadeOutPreviousMusic
-      value: 1
+      propertyPath: theme.Guid.Data1
+      value: 2108618654
+      objectReference: {fileID: 0}
+    - target: {fileID: 11427038, guid: 05eddae6a7ea19a4db7b140e5865f0ca, type: 3}
+      propertyPath: theme.Guid.Data2
+      value: 1203006680
+      objectReference: {fileID: 0}
+    - target: {fileID: 11427038, guid: 05eddae6a7ea19a4db7b140e5865f0ca, type: 3}
+      propertyPath: theme.Guid.Data3
+      value: 1330410168
+      objectReference: {fileID: 0}
+    - target: {fileID: 11427038, guid: 05eddae6a7ea19a4db7b140e5865f0ca, type: 3}
+      propertyPath: theme.Guid.Data4
+      value: 2060300343
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{d5034b1a-06fd-447c-9492-ad39c79032eb}">
+		<property name="name">
+			<value>Phase</value>
+		</property>
+		<relationship name="folder">
+			<destination>{172a9c95-d4ae-479c-95d4-8efe6f611c9f}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{af75f97e-e31a-44a4-812e-a2349b0d0c03}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{af75f97e-e31a-44a4-812e-a2349b0d0c03}">
+		<property name="parameterType">
+			<value>2</value>
+		</property>
+		<property name="maximum">
+			<value>3</value>
+		</property>
+		<property name="enumerationLabels">
+			<value>Opening</value>
+			<value>Conflict</value>
+			<value>Resolution</value>
+		</property>
+	</object>
+</objects>

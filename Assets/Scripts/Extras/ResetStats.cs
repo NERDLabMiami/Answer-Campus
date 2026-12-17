@@ -9,7 +9,7 @@ namespace VNEngine
     {
         void Start()
         {
-            PlayerPrefs.DeleteAll();
+            GameAudioSettings.DeleteAllPrefsExceptVolume();
             StatsManager.Clear_All_Stats();
         }
     }
