@@ -145,6 +145,10 @@ public class FivePositionsGameManager : MonoBehaviour
     public float minSpawnInterval = 1f;
     public float maxSpawnInterval = 3f;
     [Range(0f, 1f)] public float chanceOfCorrectLetter = 0.3f;
+    [Tooltip("When a replacement letter isn't the correct one, chance it's a decoy (a letter not in the word) rather than another unplaced letter of the word.")]
+    [Range(0f, 1f)] public float decoyChance = 0.35f;
+    [Tooltip("After this many wrong letters in one column (per word), that column's next letter is always the correct one.")]
+    public int guaranteeCorrectAfterMisses = 3;
     public float letterSpeed = 2f;
     [Header("No-Timer Rules (defaults; a ChallengeProfile overrides these)")]
     public int defaultGroupStrikePool = 5;
@@ -156,8 +160,18 @@ public class FivePositionsGameManager : MonoBehaviour
     private string targetWord = "";
     private char[] targetLetters = new char[5];
     private bool[] boxFilled = new bool[5];
-    private string alphabet = "abcdefghijklmnopqrstuvwxyz";
     private LetterMovement[] waitingLetters = new LetterMovement[5];
+    // Per-word, per-column memory of wrong letters, so replacements never repeat one
+    // and the correct letter is guaranteed after guaranteeCorrectAfterMisses misses.
+    private readonly List<char>[] wrongLettersThisWord = { new List<char>(), new List<char>(), new List<char>(), new List<char>(), new List<char>() };
+    private readonly int[] missesThisWord = new int[5];
+    // True from the moment a word is resolved until the next word starts, so a letter
+    // still in flight can't land (and penalize or respawn) during the "next word" pause.
+    private bool roundResolving;
+    // Session copies of min/maxSpawnInterval: the per-word speed-up ramps these, never the
+    // serialized fields, so the next session starts at the configured speed again.
+    private float sessionMinSpawnInterval;
+    private float sessionMaxSpawnInterval;
     private List<LetterMovement> hangingLetters = new List<LetterMovement>();
 
     private int score = 0;
@@ -346,6 +360,8 @@ public class FivePositionsGameManager : MonoBehaviour
         solvedWords.Clear();
         currentStreak = 0;
         longestStreak = 0;
+        sessionMinSpawnInterval = minSpawnInterval;
+        sessionMaxSpawnInterval = maxSpawnInterval;
         currentExamId = StatsManager.Get_String_Stat("CurrentExamId");
 
         ActivateUiForMode(currentMode);
@@ -652,7 +668,7 @@ public class FivePositionsGameManager : MonoBehaviour
             // than the column) matters: a replacement gets parked into this same column
             // immediately once this letter resolves, so a column-based check would never
             // see the column go "free" and would stall the whole routine.
-            float hangTime = preDropHangTime + Random.Range(minSpawnInterval, maxSpawnInterval);
+            float hangTime = preDropHangTime + Random.Range(sessionMinSpawnInterval, sessionMaxSpawnInterval);
             LetterMovement activated = waitingLetters[selectedIndex];
             waitingLetters[selectedIndex] = null;
             activeLetter = activated;
@@ -702,18 +718,18 @@ public class FivePositionsGameManager : MonoBehaviour
 
     /// <summary>
     /// Called by LetterMovement.Erase() when the erased letter was actually the correct
-    /// answer for its box. Previously this was consequence-free (just a replacement letter
-    /// for the same word), which meant an eraser that never moves -- an AFK player, or
-    /// headless automation providing no input -- could park in front of a column and erase
-    /// every correct letter that column ever receives, leaving that box permanently unfilled
-    /// with no timer, strike, or word-cap progression able to end the round: a genuine
-    /// stuck-forever state. Erasing a correct letter is now penalized the same way a wrong
-    /// letter reaching the bottom is (time penalty in Solo, a strike in Group/Exam), and
-    /// additionally forces the current word to end immediately so the round can never stall.
+    /// answer for its box. This must cost something: otherwise an eraser that never moves
+    /// (an AFK player, or headless automation) could park in front of a column and erase
+    /// every correct letter it receives, stalling the round forever. It's penalized the
+    /// same way a wrong letter reaching the bottom is (time in Solo, a strike in Group/Exam),
+    /// and always charged -- not capped by wordStrikeCharged -- so a parked eraser still
+    /// drains the clock or the strike pool and the game always ends. The word itself is kept
+    /// (placed letters stay) and the column gets a new letter. It isn't recorded as a miss,
+    /// so the correct letter stays available for that column.
     /// </summary>
     public void OnCorrectLetterErased(int boxIndex, LetterMovement erasedInstance)
     {
-        if (gameIsOver) return;
+        if (gameIsOver || roundResolving) return;
 
         // The erased letter may still be sitting in waitingLetters[boxIndex] (it was
         // never "activated"/picked yet). Clear that slot now so the still-running
@@ -731,7 +747,7 @@ public class FivePositionsGameManager : MonoBehaviour
             return;
         }
 
-        StartCoroutine(RestartGameRoutine());
+        SpawnReplacementLetter(boxIndex);
     }
 
     /// <summary>
@@ -747,15 +763,75 @@ public class FivePositionsGameManager : MonoBehaviour
         if (erasedInstance != null && waitingLetters[index] == erasedInstance)
             waitingLetters[index] = null;
 
-        if (gameIsOver || boxFilled[index] || waitingLetters[index] != null) return;
+        if (gameIsOver || roundResolving || boxFilled[index] || waitingLetters[index] != null) return;
 
-        char letterToSpawn = Random.value < chanceOfCorrectLetter
-            ? targetLetters[index]
-            : targetLetters[Random.Range(0, targetLetters.Length)];
+        char letterToSpawn = ChooseReplacementLetter(
+            targetLetters, boxFilled, index,
+            wrongLettersThisWord[index], missesThisWord[index],
+            chanceOfCorrectLetter, decoyChance, guaranteeCorrectAfterMisses,
+            () => Random.value, (min, max) => Random.Range(min, max));
 
         LetterMovement letterMovement = InstantiateLetterObject(index, letterToSpawn);
         letterMovement.InitializeIdle(this, index, letterToSpawn, boxPositions[index].position, letterSpeed);
         waitingLetters[index] = letterMovement;
+    }
+
+    /// <summary>
+    /// Remembers a wrong letter (erased or missed) for a column, so that column's
+    /// replacements never repeat it this word and the miss counts toward the guarantee.
+    /// </summary>
+    public void RecordWrongLetter(int index, char letter)
+    {
+        if (index < 0 || index >= missesThisWord.Length) return;
+        missesThisWord[index]++;
+        if (!wrongLettersThisWord[index].Contains(letter))
+            wrongLettersThisWord[index].Add(letter);
+    }
+
+    private const string Alphabet = "abcdefghijklmnopqrstuvwxyz";
+
+    /// <summary>
+    /// Picks the next letter for a column that just freed up:
+    ///   1. The correct letter after guaranteeAfter misses, or with chance correctChance.
+    ///   2. Otherwise a letter still needed somewhere else in the word (an unfilled column's
+    ///      letter), never one already placed, never this column's own answer, and never
+    ///      one already wrong in this column this word.
+    ///   3. With chance decoyChance, or when step 2 has nothing left, a decoy: a letter
+    ///      not in the word at all, also never one already wrong in this column.
+    ///   4. If nothing is left at all, the correct letter.
+    /// Pure (randomness passed in) so tests can drive it.
+    /// </summary>
+    public static char ChooseReplacementLetter(
+        char[] target, bool[] filled, int col,
+        ICollection<char> wrongInCol, int misses,
+        float correctChance, float decoyChance, int guaranteeAfter,
+        System.Func<float> rand01, System.Func<int, int, int> randRange)
+    {
+        char correct = target[col];
+        if (misses >= guaranteeAfter || rand01() < correctChance) return correct;
+
+        // Multiset of letters still needed at other unfilled columns (so "level" with
+        // both e's unplaced weights e twice).
+        var unplaced = new List<char>();
+        for (int i = 0; i < target.Length; i++)
+        {
+            if (i == col || filled[i]) continue;
+            char c = target[i];
+            if (c == correct || wrongInCol.Contains(c)) continue;
+            unplaced.Add(c);
+        }
+
+        var decoys = new List<char>();
+        foreach (char c in Alphabet)
+        {
+            if (System.Array.IndexOf(target, c) >= 0 || wrongInCol.Contains(c)) continue;
+            decoys.Add(c);
+        }
+
+        bool useDecoy = unplaced.Count == 0 || rand01() < decoyChance;
+        if (useDecoy && decoys.Count > 0) return decoys[randRange(0, decoys.Count)];
+        if (unplaced.Count > 0) return unplaced[randRange(0, unplaced.Count)];
+        return correct;
     }
 
     /// <summary>Tracks letters currently hanging (pre-drop) so only one shakes at a time.</summary>
@@ -798,38 +874,40 @@ public class FivePositionsGameManager : MonoBehaviour
 
         QuestionAnswerPair question = SelectRandomQuestion();
         _currentQuestion = question;
-        if (question != null)
-        {
-            targetWord = question.answer.ToLower(); // Ensure lowercase for consistency
-            if (targetDefinitionText != null)
-            {
-                targetDefinitionText.text = questionLoader.GetDisplayPrompt(question, questionLoader.useDefinitions);
-            }
-            else
-            {
-                targetWord = "error";
-                targetDefinitionText.text = "No valid 5-letter questions!";
-            }
 
-            // Reset box UI
-            for (int i = 0; i < 5; i++)
-            {
-                targetLetters[i] = targetWord[i];
-                boxFilled[i] = false;
-                if (boxLetterDisplays[i] != null)
-                {
-                    boxLetterDisplays[i].text = " ";
-                }
-            }
-            for (int i = 0; i < waitingLetters.Length; i++)
-            {
-                if (waitingLetters[i] != null) Destroy(waitingLetters[i].gameObject);
-                waitingLetters[i] = null;
-            }
-        }
-        else
+        string answer = question?.answer?.Trim().ToLowerInvariant() ?? "";
+        bool valid = answer.Length == 5;
+        if (!valid)
+            Debug.LogWarning($"[FivePositions] Invalid answer '{question?.answer}' (needs exactly 5 letters); using placeholder.");
+
+        targetWord = valid ? answer : "error";
+        if (targetDefinitionText != null)
         {
-            Debug.LogWarning($"Invalid question selected. Length is {question.answer.Length}");
+            targetDefinitionText.text = valid
+                ? questionLoader.GetDisplayPrompt(question, questionLoader.useDefinitions)
+                : "No valid 5-letter questions!";
+        }
+
+        // Reset boxes and per-word replacement memory
+        for (int i = 0; i < 5; i++)
+        {
+            targetLetters[i] = targetWord[i];
+            boxFilled[i] = false;
+            missesThisWord[i] = 0;
+            wrongLettersThisWord[i].Clear();
+            if (boxLetterDisplays[i] != null)
+                boxLetterDisplays[i].text = " ";
+        }
+        ClearWaitingLetters();
+        roundResolving = false;
+    }
+
+    private void ClearWaitingLetters()
+    {
+        for (int i = 0; i < waitingLetters.Length; i++)
+        {
+            if (waitingLetters[i] != null) Destroy(waitingLetters[i].gameObject);
+            waitingLetters[i] = null;
         }
     }
 
@@ -840,6 +918,8 @@ public class FivePositionsGameManager : MonoBehaviour
         minSpawnInterval = profile.minSpawnInterval;
         maxSpawnInterval = profile.maxSpawnInterval;
         chanceOfCorrectLetter = profile.chanceOfCorrectLetter;
+        decoyChance = profile.decoyChance;
+        guaranteeCorrectAfterMisses = profile.guaranteeCorrectAfterMisses;
         preDropHangTime = profile.preDropHangTime;
 
         // Solo is clock only, so the profile's timer duration only matters there
@@ -890,8 +970,8 @@ public class FivePositionsGameManager : MonoBehaviour
     /// Called by LetterMovement when a letter reaches its box.
     /// </summary>
     public void OnLetterArrived(int boxIndex, char arrivedLetter, GameObject letterObj) { 
-        if (gameIsOver) { 
-            if (letterObj != null) Destroy(letterObj); 
+        if (gameIsOver || roundResolving) {
+            if (letterObj != null) Destroy(letterObj);
             return;
         }
         
@@ -936,11 +1016,16 @@ public class FivePositionsGameManager : MonoBehaviour
             if (missedLetter != null) missedLetter.PlayMissEffect();
             else if (letterObj != null) Destroy(letterObj);
 
+            RecordWrongLetter(boxIndex, arrivedLetter);
             SpawnReplacementLetter(boxIndex);
         }
 
         // If all boxes are filled, increase score & start next round
         if (AllBoxesFilled()) {
+            roundResolving = true;
+            // Speed up the next word, only after a solved one (session copy, not the serialized fields)
+            sessionMinSpawnInterval = Mathf.Max(sessionMinSpawnInterval * 0.9f, 0.3f);
+            sessionMaxSpawnInterval = Mathf.Max(sessionMaxSpawnInterval * 0.9f, 1f);
             if (questionLoader != null && _currentQuestion != null) questionLoader.MarkSuccess(_currentQuestion.answer);
             score++;
             solvedWords.Add(targetWord);
@@ -1026,9 +1111,13 @@ public class FivePositionsGameManager : MonoBehaviour
             spawnRoutine = null;
         }
 
-        //half the time between spawns
-        minSpawnInterval = Mathf.Max(minSpawnInterval * 0.9f, 0.3f); // limit how fast it gets
-        maxSpawnInterval = Mathf.Max(maxSpawnInterval * 0.9f, 1f);
+        // Clear the leaving word's letters now: a letter still hanging or falling must not
+        // land during the pause below and charge a penalty or spawn a stray replacement.
+        roundResolving = true;
+        if (activeLetter != null) Destroy(activeLetter.gameObject);
+        activeLetter = null;
+        ClearWaitingLetters();
+
         // Wait briefly so the player can see the filled boxes
         yield return new WaitForSeconds(2f);
 

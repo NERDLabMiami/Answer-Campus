@@ -180,8 +180,10 @@ public class LetterMovement : MonoBehaviour {
         if (manager != null) {
             if (manager.IsCorrectLetterForBox(boxIndex, letterChar))
                 manager.OnCorrectLetterErased(boxIndex, this);
-            else
+            else {
+                manager.RecordWrongLetter(boxIndex, letterChar);
                 manager.SpawnReplacementLetter(boxIndex, this);
+            }
         }
 //        audioSource.PlayOneShot(eraserClip);
         Collider2D col = GetComponent<Collider2D>();

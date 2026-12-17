@@ -11,6 +11,10 @@ public class ChallengeProfile : ScriptableObject
     public float minSpawnInterval = 1f;
     public float maxSpawnInterval = 2f;
     [Range(0f, 1f)] public float chanceOfCorrectLetter = 0.5f;
+    [Tooltip("When a replacement isn't the correct letter, chance it's a decoy (not in the word) instead of another unplaced letter of the word.")]
+    [Range(0f, 1f)] public float decoyChance = 0.35f;
+    [Tooltip("After this many wrong letters in one column (per word), that column's next letter is always correct.")]
+    public int guaranteeCorrectAfterMisses = 3;
     public List<QuestionAnswerPair> customQuestions;
     public float timerDuration = 60f;
     [Header("No-Timer Rules")]
