@@ -227,6 +227,7 @@ public class StudyQuestionLoader : MonoBehaviour
         string a = NormalizeAnswer(answer);
         if (string.IsNullOrEmpty(a)) return;
         IncStatInt(SuccessKey(a));
+        StatsManager.Set_Boolean_Stat(StudiedKey(a), true);
     }
 
     public void MarkFail(string answer)
@@ -312,6 +313,8 @@ public class StudyQuestionLoader : MonoBehaviour
     private const string Prefix = "TKAM_STUDY_";
     private static string SeenKey(string a) => $"{Prefix}{a}_SEEN";
     private static string SuccessKey(string a) => $"{Prefix}{a}_SUCCESS";
+    /// <summary>Boolean stat for conversation requirements, e.g. "Studied_MORAL".</summary>
+    public static string StudiedKey(string a) => $"Studied_{NormalizeAnswer(a).ToUpperInvariant()}";
     private static string FailKey(string a) => $"{Prefix}{a}_FAIL";
 
     private static int GetStatInt(string key)
