@@ -1424,9 +1424,9 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   actor_name_from: 0
-  actor: Brad
+  actor: Charli
   speaker_name_from: 0
-  textbox_title: Brad
+  textbox_title: Charli
   fetch_localized_stat_value: 0
   dialogue_from: 0
   localized_key: 
@@ -2311,9 +2311,9 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   actor_name_from: 0
-  actor: Matthew
+  actor: Brad
   speaker_name_from: 0
-  textbox_title: Matthew
+  textbox_title: Brad
   fetch_localized_stat_value: 0
   dialogue_from: 0
   localized_key: 
@@ -3627,9 +3627,9 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   actor_name_from: 0
-  actor: Brad
+  actor: Matthew
   speaker_name_from: 0
-  textbox_title: Brad
+  textbox_title: Matthew
   fetch_localized_stat_value: 0
   dialogue_from: 0
   localized_key: 
@@ -4269,7 +4269,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   go_to_next_node: 1
   executed_from_load: 0
-  actor_name: Ji-ah
+  actor_name: Eric
   actor_name_from: 0
   entrance_type: 1
   fade_in_time: 0.1
@@ -5131,9 +5131,9 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   actor_name_from: 0
-  actor: Brad
+  actor: Ji-ah
   speaker_name_from: 0
-  textbox_title: Brad
+  textbox_title: Ji-ah
   fetch_localized_stat_value: 0
   dialogue_from: 0
   localized_key: 
@@ -6159,9 +6159,9 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   actor_name_from: 0
-  actor: Brad
+  actor: Charli
   speaker_name_from: 0
-  textbox_title: Brad
+  textbox_title: Charli
   fetch_localized_stat_value: 0
   dialogue_from: 0
   localized_key: 
@@ -7463,9 +7463,9 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   actor_name_from: 0
-  actor: Eric
+  actor: Beau
   speaker_name_from: 0
-  textbox_title: Eric
+  textbox_title: Beau
   fetch_localized_stat_value: 0
   dialogue_from: 0
   localized_key: 
@@ -10443,7 +10443,7 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   actor_name_from: 0
-  actor_name: Charli
+  actor_name: Ji-ah
   new_image: {fileID: 21300000, guid: bf5337d6db0218c4d9eb4cb4b6004a2b, type: 3}
   alt_idle_sprite: {fileID: 0}
   idle_frame_interval: 3
@@ -14107,9 +14107,9 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   actor_name_from: 0
-  actor: Eric
+  actor: Beau
   speaker_name_from: 0
-  textbox_title: Eric
+  textbox_title: Beau
   fetch_localized_stat_value: 0
   dialogue_from: 0
   localized_key: 
@@ -15785,9 +15785,9 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   actor_name_from: 0
-  actor: Brad
+  actor: Matthew
   speaker_name_from: 0
-  textbox_title: Brad
+  textbox_title: Matthew
   fetch_localized_stat_value: 0
   dialogue_from: 0
   localized_key: 
@@ -17800,9 +17800,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8950518828490302733}
-  - {fileID: 5347172349949538502}
   - {fileID: 2601900274524335596}
   - {fileID: 3671148423009984615}
+  - {fileID: 5347172349949538502}
   - {fileID: 2358473925687937359}
   - {fileID: 3156838563765983853}
   - {fileID: 317363227783053529}
@@ -18411,7 +18411,7 @@ MonoBehaviour:
   actor_name_from: 0
   actor_name: Deepak
   slide_out: 0
-  fade_out: 0
+  fade_out: 1
   fade_out_time: 1
 --- !u!1 &1466986889961926699
 GameObject:
@@ -19571,7 +19571,7 @@ MonoBehaviour:
   actor_name_from: 0
   actor_name: Deepak
   slide_out: 0
-  fade_out: 0
+  fade_out: 1
   fade_out_time: 1
 --- !u!1 &2258695460298343989
 GameObject:
@@ -21591,10 +21591,10 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2851424473668900650}
-  - {fileID: 456968411636844698}
   - {fileID: 2536483161208421446}
-  - {fileID: 7226592557292213804}
   - {fileID: 7558016103438631333}
+  - {fileID: 456968411636844698}
+  - {fileID: 7226592557292213804}
   - {fileID: 4364719841905657109}
   - {fileID: 680741037823755911}
   - {fileID: 6418257218312489442}

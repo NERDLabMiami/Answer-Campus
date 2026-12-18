@@ -14,6 +14,11 @@ public class NodeCutscene : Node
     [Tooltip("Call SaveManager.Save() before navigating.")]
     public bool triggerSave = false;
 
+    [Header("Transition")]
+    [Tooltip("Before navigating, hide the UI, fade out all actors and fade to black " +
+             "(steps already done are skipped). Keeps every scene exit uniform.")]
+    public bool standardExit = true;
+
     public override void Run_Node()
     {
         StartCoroutine(PlayCutscene());
@@ -45,6 +50,8 @@ public class NodeCutscene : Node
 
         if (!string.IsNullOrEmpty(targetScene))
         {
+            if (standardExit)
+                yield return SceneExitTransition.StandardExit();
             LocationRouter.Go(targetScene);
         }
         else

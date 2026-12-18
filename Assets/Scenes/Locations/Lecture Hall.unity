@@ -13624,7 +13624,7 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   slide_out: 0
-  fade_out: 1
+  fade_out: 0
   wait_for_actors_to_exit: 1
 --- !u!1001 &399253406
 PrefabInstance:
@@ -16145,8 +16145,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 672600317}
   - {fileID: 956269144}
+  - {fileID: 672600317}
   - {fileID: 837555426}
   - {fileID: 593421068}
   - {fileID: 652115056}
@@ -19106,7 +19106,7 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   slide_out: 0
-  fade_out: 0
+  fade_out: 1
   wait_for_actors_to_exit: 1
 --- !u!1 &550747895
 GameObject:
@@ -31187,7 +31187,7 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   slide_out: 0
-  fade_out: 0
+  fade_out: 1
   wait_for_actors_to_exit: 1
 --- !u!1 &928104886
 GameObject:
@@ -39117,7 +39117,7 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   slide_out: 0
-  fade_out: 0
+  fade_out: 1
   wait_for_actors_to_exit: 1
 --- !u!1 &1169284301
 GameObject:
@@ -49667,7 +49667,7 @@ MonoBehaviour:
   actor_name_from: 0
   actor_name: Professor Blanche
   slide_out: 0
-  fade_out: 0
+  fade_out: 1
   fade_out_time: 1
 --- !u!1 &1549558759
 GameObject:
@@ -60352,7 +60352,7 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   slide_out: 0
-  fade_out: 0
+  fade_out: 1
   wait_for_actors_to_exit: 1
 --- !u!1 &1921407970
 GameObject:
@@ -66382,7 +66382,7 @@ MonoBehaviour:
   actor_name_from: 0
   actor_name: Professor Blanche
   slide_out: 0
-  fade_out: 0
+  fade_out: 1
   fade_out_time: 1
 --- !u!1 &2132886700
 GameObject:
@@ -73412,8 +73412,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6225732446871813734}
-  - {fileID: 8410996583689425107}
   - {fileID: 7583762194708679035}
+  - {fileID: 8410996583689425107}
   - {fileID: 2666560475793742844}
   - {fileID: 3063109999560226657}
   - {fileID: 3763765132629619898}
@@ -87054,7 +87054,7 @@ MonoBehaviour:
   actor_name_from: 0
   actor_name: Leilani
   slide_out: 0
-  fade_out: 0
+  fade_out: 1
   fade_out_time: 1
 --- !u!4 &9209491407892466333
 Transform:

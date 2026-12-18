@@ -21,55 +21,51 @@ namespace VNEngine
         public override void Run_Node()
         {
             actual_actor_name = new string[actor_name.Length];
-            // Get our actor name
-            for(int i = 0; i < actor_name.Length; i++)
+            bool any_fading = false;
+
+            for (int i = 0; i < actor_name.Length; i++)
             {
                 actual_actor_name[i] = VNSceneManager.GetStringFromSource(actor_name[i], actor_name_from);
-                Actor actor_script;
 
-                // Check if the actor is already present
+                // Already on the scene: leave it alone and keep entering the others
                 if (ActorManager.Is_Actor_On_Scene(actual_actor_name[i]))
                 {
-                    // Actor is already on the scene
-                    Debug.Log("Actor " + actual_actor_name + " already on scene");
-                    actor_script = ActorManager.Get_Actor(actual_actor_name[i]).GetComponent<Actor>();
-                    Finish_Node();
-                    return;
+                    Debug.Log("Actor " + actual_actor_name[i] + " already on scene");
+                    continue;
                 }
-                else
-                {
-                    // Actor is not in the scene. Instantiate it
-                    if (VNSceneManager.verbose_debug_logs)
-                        Debug.Log("Creating new actor " + actual_actor_name);
 
-                    if (destination[i] == Actor_Positions.CUSTOM && custom_position != null)
-                        actor_script = ActorManager.Instantiate_Actor(actual_actor_name[i], destination[i], custom_position[i]);
-                    else
-                        actor_script = ActorManager.Instantiate_Actor(actual_actor_name[i], destination[i]);
-                }
+                if (VNSceneManager.verbose_debug_logs)
+                    Debug.Log("Creating new actor " + actual_actor_name[i]);
+
+                Actor actor_script;
+                if (destination[i] == Actor_Positions.CUSTOM && custom_position != null && i < custom_position.Length && custom_position[i] != null)
+                    actor_script = ActorManager.Instantiate_Actor(actual_actor_name[i], destination[i], custom_position[i]);
+                else
+                    actor_script = ActorManager.Instantiate_Actor(actual_actor_name[i], destination[i]);
+
                 SaveManager.SetSaveFeature(this, actor_script.gameObject);
 
                 switch (entrance_type)
                 {
                     case Entrance_Type.Slide_In:
                         actor_script.Slide_In(destination[i], 2.0f);
-                        Finish_Node();
                         break;
                     case Entrance_Type.Fade_In:
                         actor_script.Place_At_Position(destination[i]);
                         actor_script.Fade_In(fade_in_time);
-                        StartCoroutine(Wait(fade_in_time + 0.2f));
+                        any_fading = true;
                         break;
                     case Entrance_Type.None:
-                        Finish_Node();
                         break;
                 }
-
-
-
             }
 
-
+            // Finish exactly once (finishing once per actor would skip the following nodes).
+            // Slide_In never waited in the single-actor node either, so only a fade waits.
+            if (any_fading)
+                StartCoroutine(Wait(fade_in_time + 0.2f));
+            else
+                Finish_Node();
         }
 
         IEnumerator Wait(float how_long)

@@ -12,6 +12,10 @@ namespace VNEngine
 
         public bool async_loading = false;  // If you want to use a loading screen, set this to true
 
+        [Tooltip("Before loading, hide the UI, fade out all actors and fade to black " +
+                 "(skipped steps that are already done). Keeps every scene exit uniform.")]
+        public bool standard_exit = true;
+
 
         public override void Run_Node()
         {
@@ -22,6 +26,22 @@ namespace VNEngine
             PlayerPrefs.SetString("Scene After Save", level_to_load);
             Time.timeScale = 1;
 
+            if (standard_exit)
+                StartCoroutine(Exit_Then_Load());
+            else
+                Load();
+        }
+
+
+        IEnumerator Exit_Then_Load()
+        {
+            yield return SceneExitTransition.StandardExit();
+            Load();
+        }
+
+
+        void Load()
+        {
             if (!async_loading)
             {
                 SceneManager.LoadScene(level_to_load, LoadSceneMode.Single);

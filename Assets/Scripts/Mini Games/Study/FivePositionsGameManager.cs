@@ -1199,6 +1199,10 @@ public class FivePositionsGameManager : MonoBehaviour
             switch (currentMode)
             {
                 case GameMode.Exam:
+                    // Dip to black over the exam board so the result conversation's
+                    // "Fade in from Black" reveals the classroom cleanly instead of
+                    // snapping to black first.
+                    yield return SceneExitTransition.FadeToBlack(0.5f);
                     VNSceneManager.scene_manager.Start_Conversation(pendingEndConversation);
                     break;
                 case GameMode.Group:

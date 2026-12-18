@@ -244,7 +244,7 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   slide_out: 0
-  fade_out: 1
+  fade_out: 0
   wait_for_actors_to_exit: 1
 --- !u!1001 &32976654
 PrefabInstance:
@@ -25487,8 +25487,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 710215746}
   - {fileID: 37257539}
+  - {fileID: 710215746}
   - {fileID: 1257552241}
   - {fileID: 2109564282}
   - {fileID: 1577200841}

@@ -3153,7 +3153,7 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   actor_name_from: 0
-  actor_name: Breanna2
+  actor_name: Breanna
   new_image: {fileID: 21300000, guid: 8c39d5be82c8a27428117bce9bb5926d, type: 3}
   alt_idle_sprite: {fileID: 0}
   idle_frame_interval: 3
@@ -8401,7 +8401,7 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   actor_name_from: 0
-  actor: Breanna2
+  actor: Breanna
   speaker_name_from: 0
   textbox_title: Breanna
   fetch_localized_stat_value: 0
@@ -11758,7 +11758,7 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   actor_name_from: 0
-  actor_name: Breanna2
+  actor_name: Breanna
   new_image: {fileID: 21300000, guid: 8c39d5be82c8a27428117bce9bb5926d, type: 3}
   alt_idle_sprite: {fileID: 0}
   idle_frame_interval: 3
@@ -23832,7 +23832,7 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   actor_name_from: 0
-  actor_name: Breanna2
+  actor_name: Breanna
   new_image: {fileID: 21300000, guid: b56335658f2c6ba41a064c14b1e8c87b, type: 3}
   alt_idle_sprite: {fileID: 0}
   idle_frame_interval: 3
@@ -34669,7 +34669,7 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   actor_name_from: 0
-  actor_name: Breanna2
+  actor_name: Breanna
   new_image: {fileID: 2275007303649522385, guid: 9f7e0ad48b5284667b606b5e64f8872f, type: 3}
   alt_idle_sprite: {fileID: 0}
   idle_frame_interval: 3
@@ -39537,7 +39537,7 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   actor_name_from: 0
-  actor: Breanna2
+  actor: Breanna
   speaker_name_from: 0
   textbox_title: Breanna
   fetch_localized_stat_value: 0
@@ -62464,7 +62464,7 @@ MonoBehaviour:
   actor_name_from: 0
   actor_name: Leilani
   slide_out: 0
-  fade_out: 0
+  fade_out: 1
   fade_out_time: 1
 --- !u!1 &2013674390
 GameObject:
@@ -67608,7 +67608,7 @@ MonoBehaviour:
   go_to_next_node: 1
   executed_from_load: 0
   actor_name_from: 0
-  actor: Breanna2
+  actor: Breanna
   speaker_name_from: 0
   textbox_title: Breanna
   fetch_localized_stat_value: 0
