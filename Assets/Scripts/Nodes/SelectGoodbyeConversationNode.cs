@@ -50,6 +50,11 @@ namespace VNEngine
         {
             go_to_next_node = false;
 
+            // The previous conversation's last line (e.g. the professor after the final exam) would
+            // otherwise stay on screen while the goodbye sets its background and enters its actor.
+            // The goodbye's first DialogueNode shows the panel again.
+            VNSceneManager.scene_manager.Show_UI(false);
+
             var selected = SelectConversation(out string reason);
 
             if (verboseLogs)

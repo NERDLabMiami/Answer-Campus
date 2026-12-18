@@ -6,8 +6,6 @@ using TMPro;
 using System;
 using UnityEngine.UI;
 using FMODUnity;
-using System.Linq;
-using System.Text.RegularExpressions;
 using UnityEngine.SceneManagement;
 
 [Serializable]
@@ -37,10 +35,6 @@ public class Calendar : MonoBehaviour
     public EventReference ambientFMODEventReference;
     public EventReference musicFMODEventReference;
     public Location finalExamLocation;
-    public Characters characters;
-    public GameObject finalReport;
-    public TextMeshProUGUI finalText;
-    public Image finalCharacterImage;
 
     private bool isDay = true;
     private static bool _isRedirecting;
@@ -108,11 +102,6 @@ public class Calendar : MonoBehaviour
 
         foreach (var evt in GameEvents.GetWeekPreview(week))
             Debug.Log($"[Calendar Preview] Week {evt.week}: {evt.type} - {evt.label} @ {evt.location}");
-
-        if (week >= SemesterHelper.FinalsWeek + 1)
-        {
-            EndSemester();
-        }
     }
     private void PopulateCalendarCheckmarks()
     {
@@ -199,47 +188,5 @@ public class Calendar : MonoBehaviour
             backgroundImage.sprite = isDay ? backgroundSpriteDay : backgroundSpriteNight;
     }
 
-    private static Character ParseBestFriendEnum(string rawValue)
-    {
-        // Normalize: lowercase, remove non-alphanumeric characters, then PascalCase it
-        string cleaned = Regex.Replace(rawValue ?? "", @"[^a-zA-Z0-9]", ""); // Remove symbols
-        if (string.IsNullOrEmpty(cleaned))
-        {
-            Debug.LogWarning("'Best Friend' stat was empty at semester end. Defaulting.");
-            return Character.NONE;
-        }
-        cleaned = char.ToUpper(cleaned[0]) + cleaned.Substring(1).ToLower(); // Simple PascalCase
-
-        if (Enum.TryParse(typeof(Character), cleaned, out var result))
-        {
-            return (Character)result;
-        }
-
-        Debug.LogWarning($"Could not parse '{rawValue}' into Character enum. Defaulting.");
-        return Character.NONE; // Replace with a safe default in your enum
-    }
-
-    void EndSemester()
-    {
-        string bestFriendRaw = StatsManager.Get_String_Stat("Best Friend");
-        Character bestFriendEnum = ParseBestFriendEnum(bestFriendRaw);
-        foreach (var profile in characters.profiles)
-        {
-            if (profile.character == bestFriendEnum)
-            {
-                finalCharacterImage.sprite = profile.pictureLarge;
-            }
-        }
-        string json = StatsManager.Get_String_Stat("FootballSchedule");
-        string player_name = StatsManager.Get_String_Stat("Player Name");
-        var schedule = JsonUtility.FromJson<FootballGameListWrapper>(json);
-        int wins = schedule.games.Count(g => g.played && g.won);
-        int losses = schedule.games.Count(g => g.played && !g.won);
-        float gpa = StatsManager.Get_Numbered_Stat("Grades");
-        string finalNarrative = $"{player_name}! Can you believe the semester is over already? You've been an incredible friend. ";
-        finalNarrative += "Can't wait to see what next semester brings.";
-        finalText.text = finalNarrative;
-        finalReport.SetActive(true);
-    }
     
 }

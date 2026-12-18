@@ -2242,7 +2242,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -713, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &5383122244807396201
 MonoBehaviour:
@@ -2464,7 +2464,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &33001045048726430
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2499,6 +2499,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MapView
   locationsRoot: {fileID: 4734585511065481479}
   locationButtonPrefab: {fileID: 8306650131008318394, guid: b9cf4181818e846bc9111a6f8ff0610d, type: 3}
+  pager: {fileID: 0}
   onLocationSelected:
     m_PersistentCalls:
       m_Calls: []
