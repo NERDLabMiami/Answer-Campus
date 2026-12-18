@@ -1298,6 +1298,7 @@ MonoBehaviour:
   executed_from_load: 0
   level_to_load: Home
   async_loading: 0
+  standard_exit: 1
 --- !u!1 &28055081
 GameObject:
   m_ObjectHideFlags: 0
@@ -11257,6 +11258,7 @@ MonoBehaviour:
   executed_from_load: 0
   level_to_load: Cheer
   async_loading: 0
+  standard_exit: 1
 --- !u!1001 &357912979
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15996,7 +15998,7 @@ PrefabInstance:
     - target: {fileID: 11403902, guid: 0525e4528d69c7c40b354d4a011b5b0f, type: 3}
       propertyPath: new_image
       value: 
-      objectReference: {fileID: 21300000, guid: f4dd8ed477b74214e823a2cda83e6ce9, type: 3}
+      objectReference: {fileID: 21300000, guid: f8bdc94a6d70e954d8db1ef4c44e38a2, type: 3}
     - target: {fileID: 11403902, guid: 0525e4528d69c7c40b354d4a011b5b0f, type: 3}
       propertyPath: actor_name
       value: Matthew
@@ -16152,7 +16154,7 @@ PrefabInstance:
     - target: {fileID: 11403902, guid: 0525e4528d69c7c40b354d4a011b5b0f, type: 3}
       propertyPath: new_image
       value: 
-      objectReference: {fileID: 21300000, guid: f8bdc94a6d70e954d8db1ef4c44e38a2, type: 3}
+      objectReference: {fileID: 21300000, guid: f4dd8ed477b74214e823a2cda83e6ce9, type: 3}
     - target: {fileID: 11403902, guid: 0525e4528d69c7c40b354d4a011b5b0f, type: 3}
       propertyPath: actor_name
       value: Matthew
@@ -17266,6 +17268,7 @@ MonoBehaviour:
   executed_from_load: 0
   level_to_load: Home
   async_loading: 0
+  standard_exit: 1
 --- !u!1001 &593478926
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24942,6 +24945,7 @@ MonoBehaviour:
   executed_from_load: 0
   level_to_load: Cheer
   async_loading: 0
+  standard_exit: 1
 --- !u!1 &828648729
 GameObject:
   m_ObjectHideFlags: 0
@@ -51914,7 +51918,7 @@ PrefabInstance:
     - target: {fileID: 11403902, guid: 0525e4528d69c7c40b354d4a011b5b0f, type: 3}
       propertyPath: new_image
       value: 
-      objectReference: {fileID: 21300000, guid: 68b94801af5587f4380bde6616a93256, type: 3}
+      objectReference: {fileID: 21300000, guid: a1293721b5baa034cb439e2d913bd7b1, type: 3}
     - target: {fileID: 11403902, guid: 0525e4528d69c7c40b354d4a011b5b0f, type: 3}
       propertyPath: actor_name
       value: Leilani
@@ -53439,24 +53443,28 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 11427038, guid: 05eddae6a7ea19a4db7b140e5865f0ca, type: 3}
+      propertyPath: action
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 11427038, guid: 05eddae6a7ea19a4db7b140e5865f0ca, type: 3}
       propertyPath: theme.Path
-      value: event:/Conversation/Exploration
+      value: event:/MX_Apartment
       objectReference: {fileID: 0}
     - target: {fileID: 11427038, guid: 05eddae6a7ea19a4db7b140e5865f0ca, type: 3}
       propertyPath: theme.Guid.Data1
-      value: -879773809
+      value: 552672754
       objectReference: {fileID: 0}
     - target: {fileID: 11427038, guid: 05eddae6a7ea19a4db7b140e5865f0ca, type: 3}
       propertyPath: theme.Guid.Data2
-      value: 1292793321
+      value: 1313493535
       objectReference: {fileID: 0}
     - target: {fileID: 11427038, guid: 05eddae6a7ea19a4db7b140e5865f0ca, type: 3}
       propertyPath: theme.Guid.Data3
-      value: -481362278
+      value: 1110639288
       objectReference: {fileID: 0}
     - target: {fileID: 11427038, guid: 05eddae6a7ea19a4db7b140e5865f0ca, type: 3}
       propertyPath: theme.Guid.Data4
-      value: 1665039382
+      value: -2019417592
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -58310,6 +58318,7 @@ MonoBehaviour:
   executed_from_load: 0
   level_to_load: Home
   async_loading: 0
+  standard_exit: 1
 --- !u!1 &1912884814
 GameObject:
   m_ObjectHideFlags: 0
@@ -62890,7 +62899,7 @@ PrefabInstance:
     - target: {fileID: 11403902, guid: 0525e4528d69c7c40b354d4a011b5b0f, type: 3}
       propertyPath: new_image
       value: 
-      objectReference: {fileID: 21300000, guid: da364da1e4e30b749beb09dbc6af1ca2, type: 3}
+      objectReference: {fileID: 21300000, guid: b3c8a8fea65b38347a6181091d4bcea2, type: 3}
     - target: {fileID: 11403902, guid: 0525e4528d69c7c40b354d4a011b5b0f, type: 3}
       propertyPath: actor_name
       value: Leilani
