@@ -1,0 +1,63 @@
+<size=150%><b>Answer Campus</b></size>
+<i>First Semester</i>
+
+
+Developed by NERDLab at the University of Miami
+
+
+
+<b>Story Development</b>
+Justin Jacobson
+Daniele Montefiori
+Charlotte Yates
+
+<b>Art</b>
+Arianna Nicolas
+Asha Wells
+Nia James
+Caleb Solomon
+Barbara Griffin
+
+<b>Music</b>
+Camilo Rodriguez
+Jennifer Phan
+Miranda Towler
+Winston Thayer
+Dominique Kalunga
+
+Frost Band of the Hour
+
+<b>Study Mini Game</b>
+Meredith De La Torre
+
+<b>Production</b>
+Matt Liff
+
+<b>Playtesters</b>
+Ella Hartsell
+Elijah Corpuz
+Sana Afreen
+
+<b>Original Demo Story Development</b>
+Fabrizio Darby
+Lesha Jackson
+Inndiaa Anderson
+Phidela Chang
+Luz Cruz
+Gwyneth Johnson
+Yoland Victor
+Catherine Woods
+<b>Original Demo Interface & Game Flow</b>
+Emilie Duran
+Cassandra Swilley
+Irene Vailikit
+
+<b>Original Demo Writing Faculty Advisor<b>
+Jaswinder Bolina
+
+
+<b>Faculty Game Design & Development Lead</b>
+Clay Ewing
+
+<b>Faculty Art & Interaction Lead</b>
+Lorena Lopez

@@ -140,6 +140,32 @@ public static class GradeCalculator
     }
 
     /// <summary>
+    /// The player skipped the exam from the Home exam prompt: recorded as an F (0 points).
+    /// No achievements are awarded.
+    /// </summary>
+    public static void RecordMissedExam(string examId)
+    {
+        if (IsFinal(examId))
+        {
+            StatsManager.Set_Numbered_Stat(FinalScoreKey, 0f);
+            StatsManager.Set_String_Stat(FinalLetterKey, "F");
+            StatsManager.Set_Boolean_Stat(FinalTakenKey, true);
+        }
+        else if (string.Equals(examId, MidtermId, System.StringComparison.OrdinalIgnoreCase))
+        {
+            StatsManager.Set_Numbered_Stat(MidtermScoreKey, 0f);
+            StatsManager.Set_String_Stat(MidtermLetterKey, "F");
+            StatsManager.Set_Boolean_Stat(MidtermTakenKey, true);
+        }
+        else
+        {
+            Debug.LogWarning($"[GradeCalculator] RecordMissedExam: unrecognized examId '{examId}', grade not recorded.");
+            return;
+        }
+        RefreshGrades();
+    }
+
+    /// <summary>
     /// Both exams done -> mid + final. Midterm only -> midterm half scaled to 0-4.
     /// No exams yet -> study-based value.
     /// </summary>

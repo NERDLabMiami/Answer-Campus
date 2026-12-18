@@ -98,13 +98,13 @@ public class HomeCutsceneController : MonoBehaviour
     public bool IsCutscenePlaying { get; private set; }
 
     private bool   _orientationButtonPressed;
-    private string _pendingRequiredScene;
+    private EventInfo? _pendingExam;
 
     // Called by Calendar when a required event (midterms/finals) is due this week.
-    // HomeCutsceneController will navigate there automatically after the arrival overlay.
-    public void QueueRequiredRedirect(string scene) { _pendingRequiredScene = scene; }
+    // After the arrival overlay, the player is asked to go take the exam or skip (and fail) it.
+    public void QueueRequiredRedirect(EventInfo exam) { _pendingExam = exam; }
 
-    private enum MorningChoice { None, GoToClass, SkipForNow, GoToCheer, DismissGameDay }
+    private enum MorningChoice { None, GoToClass, SkipForNow, GoToCheer, DismissGameDay, TakeExam, SkipExam }
     private MorningChoice _morningChoice;
 
     // ══════════════════════════════════════════════════════════════════════════
@@ -687,18 +687,121 @@ public class HomeCutsceneController : MonoBehaviour
         }
         yield return StartCoroutine(overlay.FadeOut());
 
-        // If Calendar queued a required redirect (midterms/finals), navigate now instead
-        // of returning control to the player — show the home arrival label first, then leave.
-        if (!string.IsNullOrEmpty(_pendingRequiredScene))
+        // If Calendar queued a required event (midterms/finals), ask the player to take it
+        // or skip (and fail) it before returning control.
+        if (_pendingExam.HasValue)
         {
-            string dest = _pendingRequiredScene;
-            _pendingRequiredScene = null;
+            var exam = _pendingExam.Value;
+            _pendingExam = null;
             CommitFlags(week, dayOffset, dayPhase);
-            yield return StartCoroutine(LeaveRoom(dest));
+            yield return StartCoroutine(RunExamModalPrompt(exam));
             yield break;
         }
 
         CommitFlags(week, dayOffset, dayPhase);
+
+        FinishCutscene();
+    }
+
+    // ══════════════════════════════════════════════════════════════════════════
+    // Exam prompt (reuses the Game Day modal)
+    // ══════════════════════════════════════════════════════════════════════════
+
+    private IEnumerator RunExamModalPrompt(EventInfo exam)
+    {
+        IsCutscenePlaying = true;
+        bool isFinal = exam.type == EventType.Finals || exam.id == GameEvents.FinalsEventId;
+        string dest  = string.IsNullOrEmpty(exam.location) ? classScene : exam.location;
+
+        // No modal wired: fall back to the old forced redirect so the exam can't be skipped by accident.
+        if (gameDayModal == null)
+        {
+            yield return StartCoroutine(LeaveRoom(dest));
+            yield break;
+        }
+
+        var takeLabel = goToCheerButton      != null ? goToCheerButton.GetComponentInChildren<TMPro.TMP_Text>(true)      : null;
+        var skipLabel = dismissGameDayButton != null ? dismissGameDayButton.GetComponentInChildren<TMPro.TMP_Text>(true) : null;
+        string origTitle = gameDayTitleText?.text;
+        string origDesc  = gameDayDescriptionText?.text;
+        string origTake  = takeLabel?.text;
+        string origSkip  = skipLabel?.text;
+
+        string examName = isFinal ? "final" : "midterm";
+        if (gameDayTitleText != null)
+            gameDayTitleText.text = isFinal ? "Final Exam" : "Midterm Exam";
+        if (gameDayDescriptionText != null)
+            gameDayDescriptionText.text =
+                $"Your {examName} exam is this morning in the {LocationData.GetDisplayName(dest)}. " +
+                $"Go to class and take the exam, or skip it and fail the {examName}." +
+                (isFinal ? " Either way, the semester ends today." : "");
+        if (takeLabel != null) takeLabel.text = "Go to Class";
+        if (skipLabel != null) skipLabel.text = "Skip Exam";
+
+        _morningChoice = MorningChoice.None;
+        goToCheerButton?.onClick.RemoveAllListeners();
+        goToCheerButton?.onClick.AddListener(() => _morningChoice = MorningChoice.TakeExam);
+        dismissGameDayButton?.onClick.RemoveAllListeners();
+        dismissGameDayButton?.onClick.AddListener(() => _morningChoice = MorningChoice.SkipExam);
+
+        gameDayModal.gameObject.SetActive(true);
+        yield return new WaitUntil(() => _morningChoice != MorningChoice.None);
+        gameDayModal.gameObject.SetActive(false);
+
+        // Restore the Game Day modal for its normal use.
+        goToCheerButton?.onClick.RemoveAllListeners();
+        dismissGameDayButton?.onClick.RemoveAllListeners();
+        if (gameDayTitleText       != null) gameDayTitleText.text       = origTitle;
+        if (gameDayDescriptionText != null) gameDayDescriptionText.text = origDesc;
+        if (takeLabel != null) takeLabel.text = origTake;
+        if (skipLabel != null) skipLabel.text = origSkip;
+
+        if (_morningChoice == MorningChoice.TakeExam)
+            yield return StartCoroutine(LeaveRoom(dest));
+        else
+            yield return StartCoroutine(SkipExam(exam, isFinal));
+    }
+
+    private IEnumerator SkipExam(EventInfo exam, bool isFinal)
+    {
+        GradeCalculator.RecordMissedExam(exam.id);
+        GameEvents.MarkCustomEventCompleted(exam.id);
+        StatsManager.Set_Boolean_Stat(STAT_SKIPPED_CLASS, true);
+
+        int week      = Mathf.RoundToInt(StatsManager.Get_Numbered_Stat("Week"));
+        int dayOffset = Mathf.RoundToInt(StatsManager.Get_Numbered_Stat("DayOffset"));
+
+        if (isFinal)
+        {
+            // Skipping the final ends the semester: straight to the closing credits.
+            WriteCheckpoint();
+            FMODAudioManager.Instance?.FadeOutMusic(1f);
+            overlay.SetContent(SemesterHelper.GetDayAndTimeLabel(week, dayOffset, 0), "Final Exam — Missed", null,
+                               SemesterHelper.GetDateLabel(week, dayOffset), homeLocationData?.buildingName);
+            yield return StartCoroutine(overlay.FadeIn());
+            yield return new WaitForSeconds(holdDuration);
+            LocationRouter.Go(ClosingCredits.SceneName);
+            yield break;
+        }
+
+        // Skipped midterm: the morning is gone, move on to the afternoon.
+        // ClassAttended must be set, or the DayPhase=1 safety reset in OrchestrateSceneLoad undoes this.
+        StatsManager.Set_Boolean_Stat(STAT_CLASS_ATTENDED, true);
+        StatsManager.Set_Numbered_Stat("DayPhase", 1f);
+        if (FootballScheduler.IsGameOpen(week, 1))
+        {
+            dayOffset = 5;
+            StatsManager.Set_Numbered_Stat("DayOffset", 5f);
+        }
+        WriteCheckpoint();
+
+        overlay.SetContent(SemesterHelper.GetDayAndTimeLabel(week, dayOffset, 1), "", null,
+                           SemesterHelper.GetDateLabel(week, dayOffset), homeLocationData?.buildingName);
+        yield return StartCoroutine(overlay.FadeIn());
+        calendar?.SyncTimeOfDay();
+        calendar?.SyncDate();
+        yield return new WaitForSeconds(holdDuration);
+        yield return StartCoroutine(overlay.FadeOut());
 
         FinishCutscene();
     }

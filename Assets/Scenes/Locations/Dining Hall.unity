@@ -26054,7 +26054,7 @@ MonoBehaviour:
   executed_from_load: 0
   actor_name_from: 0
   actor_name: Breanna
-  new_image: {fileID: 21300000, guid: c9a211d11d2b7054cbcf2d8d890551d9, type: 3}
+  new_image: {fileID: 21300000, guid: ea6cf6f5929573248a7cacf07b9eb8c1, type: 3}
   alt_idle_sprite: {fileID: 0}
   idle_frame_interval: 3
   fade_in_new_image: 0
@@ -45047,7 +45047,7 @@ MonoBehaviour:
   executed_from_load: 0
   actor_name_from: 0
   actor_name: Breanna
-  new_image: {fileID: 21300000, guid: 03f0f0470e48a2b4e940c45a206494d2, type: 3}
+  new_image: {fileID: 21300000, guid: c9a211d11d2b7054cbcf2d8d890551d9, type: 3}
   alt_idle_sprite: {fileID: 0}
   idle_frame_interval: 3
   fade_in_new_image: 0
@@ -52453,7 +52453,7 @@ MonoBehaviour:
   executed_from_load: 0
   actor_name_from: 0
   actor_name: Breanna
-  new_image: {fileID: 21300000, guid: 03f0f0470e48a2b4e940c45a206494d2, type: 3}
+  new_image: {fileID: 21300000, guid: 3bf06708dff4b3649a7f247627bc0530, type: 3}
   alt_idle_sprite: {fileID: 0}
   idle_frame_interval: 3
   fade_in_new_image: 0
@@ -56057,7 +56057,7 @@ MonoBehaviour:
   executed_from_load: 0
   actor_name_from: 0
   actor_name: Breanna
-  new_image: {fileID: 21300000, guid: 03f0f0470e48a2b4e940c45a206494d2, type: 3}
+  new_image: {fileID: 21300000, guid: c9a211d11d2b7054cbcf2d8d890551d9, type: 3}
   alt_idle_sprite: {fileID: 0}
   idle_frame_interval: 3
   fade_in_new_image: 0

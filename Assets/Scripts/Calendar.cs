@@ -142,7 +142,7 @@ public class Calendar : MonoBehaviour
         if (GameEvents.TryFindOverdueRequiredEvent(week, out var chosen) && !string.IsNullOrEmpty(chosen.location))
         {
             _isRedirecting = true;
-            HomeCutsceneController.Instance?.QueueRequiredRedirect(chosen.location);
+            HomeCutsceneController.Instance?.QueueRequiredRedirect(chosen);
         }
     }
 

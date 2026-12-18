@@ -54838,7 +54838,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VNEngine.LoadSceneNode
   go_to_next_node: 1
   executed_from_load: 0
-  level_to_load: Main
+  level_to_load: Closing Credits
   async_loading: 0
   standard_exit: 1
 --- !u!1 &1476764332

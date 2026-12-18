@@ -658,7 +658,7 @@ namespace AnswerCampus.Simulation
                     LastDriveSucceeded = true;
                     yield break;
                 }
-                if (targetScene == "Home" && activeScene == "Main")
+                if (targetScene == "Home" && (activeScene == "Main" || activeScene == ClosingCredits.SceneName))
                 {
                     LastDriveSucceeded = true;
                     LastReachedMainMenu = true;
