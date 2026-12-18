@@ -22,6 +22,22 @@ namespace VNEngine
         
         public EventReference ambientFMODEventName;
         public EventReference musicFMODEventName;
+
+        // Calendar content (e.g. a class's lectures): each entry plays once, in its own week only,
+        // when no character route matched. A missed week's entry is skipped for good, unless
+        // playIfMissed. Checked before fallbackConversations.
+        [System.Serializable]
+        public class WeeklyConversation
+        {
+            [Min(0)] public int week;
+            public ConversationManager conversation;
+            [Tooltip("Also plays on a later visit if its week was missed (e.g. First Class).")]
+            public bool playIfMissed;
+            [Tooltip("Stat that marks it seen. Blank = 'Seen - <scene> - Week <week>'.")]
+            public string seenStat;
+        }
+        public List<WeeklyConversation> weeklyConversations = new List<WeeklyConversation>();
+
         public List<ConversationManager> fallbackConversations;
         public ConversationManager repeatableFallback;
 
@@ -159,6 +175,18 @@ public override void Run_Node()
         Debug.Log($"[Router] No eligible route found for pin char={loc.character} stage={stage}. Trying next pin (if any).");
     }
 
+    // --- Weekly conversations: first any overdue must-play entry, then this week's entry ---
+    var weekly = PickWeeklyConversation(currentWeek);
+    if (weekly != null)
+    {
+        Debug.Log($"[Router] Routing weekly conversation (week {weekly.week}): {weekly.conversation.name}");
+        StatsManager.Set_Boolean_Stat(WeeklySeenStat(weekly), true);
+        weekly.conversation.Start_Conversation();
+        go_to_next_node = false;
+        Finish_Node();
+        return;
+    }
+
     // --- Fallbacks (unchanged) ---
     for (int i = 0; i < fallbackConversations.Count; i++)
     {
@@ -195,6 +223,23 @@ public override void Run_Node()
     go_to_next_node = false;
     Finish_Node();
 }
+
+        string WeeklySeenStat(WeeklyConversation w) =>
+            string.IsNullOrWhiteSpace(w.seenStat) ? $"Seen - {currentSceneName} - Week {w.week}" : w.seenStat;
+
+        WeeklyConversation PickWeeklyConversation(int currentWeek)
+        {
+            if (weeklyConversations == null) return null;
+            foreach (var w in weeklyConversations)
+                if (w != null && w.conversation != null && w.playIfMissed && w.week <= currentWeek
+                    && !StatsManager.Get_Boolean_Stat(WeeklySeenStat(w)))
+                    return w;
+            foreach (var w in weeklyConversations)
+                if (w != null && w.conversation != null && w.week == currentWeek
+                    && !StatsManager.Get_Boolean_Stat(WeeklySeenStat(w)))
+                    return w;
+            return null;
+        }
 
         public override void Button_Pressed() { }
         public override void Finish_Node()

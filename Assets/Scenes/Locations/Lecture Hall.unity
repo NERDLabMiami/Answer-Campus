@@ -6121,6 +6121,7 @@ Transform:
   - {fileID: 540487050}
   - {fileID: 53661770}
   - {fileID: 409248044}
+  - {fileID: 7311550412218840002}
   - {fileID: 708947074}
   m_Father: {fileID: 586945382}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -16659,11 +16660,11 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 544264421}
+    m_TransformParent: {fileID: 8006323197885200250}
     m_Modifications:
     - target: {fileID: -5143952188114400212, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
       propertyPath: textMessage.body
-      value: I don't think I can make it to class today. Can you share your notes?
+      value: I don't think I can face class next week. Can you share your notes?
       objectReference: {fileID: 0}
     - target: {fileID: -5143952188114400212, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
       propertyPath: textMessage.from
@@ -21705,7 +21706,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 409414829}
   - {fileID: 1375304723}
   - {fileID: 668686635}
   - {fileID: 180672879}
@@ -37436,7 +37436,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VNEngine.ConversationManager
   destroy_when_finished: 0
-  start_conversation_when_done: {fileID: 0}
+  start_conversation_when_done: {fileID: 99051292}
   cur_node: 0
   active: 0
   finished_conversation: 0
@@ -45194,7 +45194,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
       propertyPath: fallbackConversations.Array.size
-      value: 12
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
       propertyPath: routes.Array.data[0].conversation
@@ -45221,53 +45221,169 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
-      propertyPath: 'fallbackConversations.Array.data[0]'
+      propertyPath: weeklyConversations.Array.size
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[0].week
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[0].conversation
       value: 
       objectReference: {fileID: 33998213}
     - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
-      propertyPath: 'fallbackConversations.Array.data[1]'
+      propertyPath: weeklyConversations.Array.data[0].playIfMissed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[0].seenStat
+      value: Seen - Lecture Hall - Fallback 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[1].week
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[1].conversation
       value: 
       objectReference: {fileID: 1957686715}
     - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
-      propertyPath: 'fallbackConversations.Array.data[2]'
+      propertyPath: weeklyConversations.Array.data[1].playIfMissed
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[1].seenStat
+      value: Seen - Lecture Hall - Fallback 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[2].week
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[2].conversation
       value: 
       objectReference: {fileID: 1032124081}
     - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
-      propertyPath: 'fallbackConversations.Array.data[3]'
+      propertyPath: weeklyConversations.Array.data[2].playIfMissed
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[2].seenStat
+      value: Seen - Lecture Hall - Fallback 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[3].week
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[3].conversation
       value: 
       objectReference: {fileID: 1256481960}
     - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
-      propertyPath: 'fallbackConversations.Array.data[4]'
+      propertyPath: weeklyConversations.Array.data[3].playIfMissed
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[3].seenStat
+      value: Seen - Lecture Hall - Fallback 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[4].week
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[4].conversation
       value: 
       objectReference: {fileID: 765752137}
     - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
-      propertyPath: 'fallbackConversations.Array.data[5]'
+      propertyPath: weeklyConversations.Array.data[4].playIfMissed
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[4].seenStat
+      value: Seen - Lecture Hall - Fallback 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[5].week
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[5].conversation
       value: 
       objectReference: {fileID: 1240390183}
     - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
-      propertyPath: 'fallbackConversations.Array.data[6]'
+      propertyPath: weeklyConversations.Array.data[5].playIfMissed
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[5].seenStat
+      value: Seen - Lecture Hall - Fallback 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[6].week
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[6].conversation
       value: 
       objectReference: {fileID: 1149411271}
     - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
-      propertyPath: 'fallbackConversations.Array.data[7]'
+      propertyPath: weeklyConversations.Array.data[6].playIfMissed
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[6].seenStat
+      value: Seen - Lecture Hall - Fallback 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[7].week
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[7].conversation
       value: 
       objectReference: {fileID: 1622649660}
     - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
-      propertyPath: 'fallbackConversations.Array.data[8]'
+      propertyPath: weeklyConversations.Array.data[7].playIfMissed
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[7].seenStat
+      value: Seen - Lecture Hall - Fallback 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[8].week
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[8].conversation
       value: 
       objectReference: {fileID: 623534852}
     - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
-      propertyPath: 'fallbackConversations.Array.data[9]'
+      propertyPath: weeklyConversations.Array.data[8].playIfMissed
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[8].seenStat
+      value: Seen - Lecture Hall - Fallback 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[9].week
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
+      propertyPath: weeklyConversations.Array.data[9].conversation
       value: 
       objectReference: {fileID: 152267119}
     - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
-      propertyPath: 'fallbackConversations.Array.data[10]'
-      value: 
-      objectReference: {fileID: 1945117446}
+      propertyPath: weeklyConversations.Array.data[9].playIfMissed
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1611349575936783945, guid: 0991620b818a844c8872842d42ccce09, type: 3}
-      propertyPath: 'fallbackConversations.Array.data[11]'
-      value: 
-      objectReference: {fileID: 996766145}
+      propertyPath: weeklyConversations.Array.data[9].seenStat
+      value: Seen - Lecture Hall - Fallback 9
+      objectReference: {fileID: 0}
     - target: {fileID: 3964208818591883344, guid: 0991620b818a844c8872842d42ccce09, type: 3}
       propertyPath: m_Name
       value: Conversation Router
@@ -73022,7 +73138,7 @@ MonoBehaviour:
   stat_name: Left Class
   set_number_to: 0
   modify_number_amount: 0
-  set_bool_to: 1
+  set_bool_to: 0
   set_string_to: 
 --- !u!1 &2093371225
 GameObject:
@@ -92339,6 +92455,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 409414829}
   - {fileID: 1215276363}
   m_Father: {fileID: 1010452646869277079}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -95571,3 +95688,101 @@ SceneRoots:
   - {fileID: 561909551}
   - {fileID: 809367115}
   - {fileID: 1885753758}
+--- !u!1001 &7311550412218840001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 149697547}
+    m_Modifications:
+    - target: {fileID: -5143952188114400212, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: textMessage.body
+      value: I don't think I can face class next week. Can you share your notes?
+      objectReference: {fileID: 0}
+    - target: {fileID: -5143952188114400212, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: textMessage.from
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -5143952188114400212, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: textMessage.quickReplies.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -5143952188114400212, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: textMessage.quickReplies.Array.data[0].emoji
+      value: "\U0001F60E"
+      objectReference: {fileID: 0}
+    - target: {fileID: -5143952188114400212, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: textMessage.quickReplies.Array.data[1].emoji
+      value: "\U0001F605"
+      objectReference: {fileID: 0}
+    - target: {fileID: -5143952188114400212, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: textMessage.quickReplies.Array.data[0].npcResponse
+      value: thx!
+      objectReference: {fileID: 0}
+    - target: {fileID: -5143952188114400212, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: textMessage.quickReplies.Array.data[1].npcResponse
+      value: thx!
+      objectReference: {fileID: 0}
+    - target: {fileID: -5143952188114400212, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: textMessage.quickReplies.Array.data[0].responseText
+      value: I got you.
+      objectReference: {fileID: 0}
+    - target: {fileID: -5143952188114400212, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: textMessage.quickReplies.Array.data[1].responseText
+      value: Yeah, it was super awkward. I got you.
+      objectReference: {fileID: 0}
+    - target: {fileID: 5932124337953696973, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -468.91394
+      objectReference: {fileID: 0}
+    - target: {fileID: 5932124337953696973, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -266.54968
+      objectReference: {fileID: 0}
+    - target: {fileID: 5932124337953696973, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5932124337953696973, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5932124337953696973, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5932124337953696973, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5932124337953696973, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5932124337953696973, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5932124337953696973, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5932124337953696973, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7760023181145495739, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+      propertyPath: m_Name
+      value: Text Message
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+--- !u!4 &7311550412218840002 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5932124337953696973, guid: 0f3abc4b5d99b424eb1a504fb2b92c1b, type: 3}
+  m_PrefabInstance: {fileID: 7311550412218840001}
+  m_PrefabAsset: {fileID: 0}
