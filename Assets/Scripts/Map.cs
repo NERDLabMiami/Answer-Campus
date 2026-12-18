@@ -21,6 +21,7 @@ public static class MapAvailability
         public bool hasAvailableConversation;      // your "AvailableBadge" concept
         public Sprite mapIcon;
         public Sprite phoneIcon;
+        public bool visible = true;                // false = hide the location entirely (Game Day off-days)
     }
 
     public sealed class Context
@@ -264,6 +265,7 @@ public static Dictionary<string, Status> Build(Context ctx)
             name.Equals("Shuttle", StringComparison.OrdinalIgnoreCase) ||
             name.Equals("Cheer", StringComparison.OrdinalIgnoreCase))
         {
+            st.visible      = FootballScheduler.IsHomeGameDay(ctx.currentWeek);
             st.interactable = footballInteractable;
             st.lockReason   = st.interactable ? LockReason.None : LockReason.TimeGated;
 
@@ -359,12 +361,7 @@ public class Map : MonoBehaviour
 
     int dayPhase = Mathf.RoundToInt(StatsManager.Get_Numbered_Stat("DayPhase"));
 
-    var invitees = new List<Character>();
-    foreach (Character c in System.Enum.GetValues(typeof(Character)))
-    {
-        if (StatsManager.Get_Boolean_Stat(c.ToString().ToLower() + "_football_invite_accepted"))
-            invitees.Add(c);
-    }
+    var invitees = FootballScheduler.GetAcceptedInvitees();
 
     var ctx = new MapAvailability.Context {
         currentWeek = currentWeek,
@@ -402,6 +399,10 @@ foreach (var loc in allLocations)
     var friendsList = (st.friends == null || st.friends.Count == 0)
         ? "none"
         : string.Join(", ", st.friends.Select(c => c.ToString()));
+
+    // Hidden locations (Game Day off a home-game day) don't appear at all
+    loc.gameObject.SetActive(st.visible);
+    if (!st.visible) continue;
 
     // Button interactable
     var btn = loc.GetComponent<Button>();

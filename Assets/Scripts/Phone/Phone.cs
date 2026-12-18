@@ -76,31 +76,32 @@ public class Phone : MonoBehaviour
         TogglePanels(map: true);
 
         int currentWeek = (int)VNEngine.StatsManager.Get_Numbered_Stat("Week");
-        var pins = PhoneDataService.GetCharacterLocations();
+        int dayPhase = Mathf.RoundToInt(VNEngine.StatsManager.Get_Numbered_Stat("DayPhase"));
 
         var ctx = new MapAvailability.Context {
             currentWeek = currentWeek,
+            dayPhase = dayPhase,
             requireFriendToTrack = true,
-            characterPins = pins,
+            characterPins = PhoneDataService.GetCharacterLocations(),
             lockableLocationsScene = Array.Empty<Location>(),
             allSceneLocations      = Array.Empty<Location>(),
-            npcRouteIndices        = Resources.LoadAll<StageRouteIndex>("")
+            npcRouteIndices        = Resources.LoadAll<StageRouteIndex>(""),
+            footballInvitees       = FootballScheduler.GetAcceptedInvitees()
         };
-        Debug.Log($"[PHONE] pins: {string.Join(", ", pins.Select(p => $"{p.character}@{p.location}"))}");
-        var idxs = Resources.LoadAll<StageRouteIndex>("");
-        Debug.Log($"[PHONE] RouteIndex assets: {idxs.Length}");
-        var lds  = Resources.LoadAll<LocationData>("");
-        Debug.Log($"[PHONE] LocationData assets: {lds.Length}");
 
         var snapshot = MapAvailability.Build(ctx);
-        
+
+        // Every real location (one with a LocationData asset), locked ones included; only
+        // explicitly hidden ones (Game Day off a home-game day) are left out.
+        var locationKeys = new HashSet<string>(
+            Resources.LoadAll<LocationData>("")
+                .Where(ld => ld != null)
+                .Select(ld => !string.IsNullOrWhiteSpace(ld.sceneName) ? ld.sceneName : ld.name),
+            StringComparer.Ordinal);
+
         var visible = snapshot
             .Values
-            .Where(st =>
-                st != null &&
-                st.interactable &&
-                (st.friends?.Count ?? 0) > 0)                    // <-- require stage-valid friends
-            .OrderBy(st => st.displayName ?? st.locationName)
+            .Where(st => st != null && st.visible && locationKeys.Contains(st.locationName))
             .ToDictionary(st => st.locationName, st => st, StringComparer.Ordinal);
         
         mapView.RenderSnapshot(visible);

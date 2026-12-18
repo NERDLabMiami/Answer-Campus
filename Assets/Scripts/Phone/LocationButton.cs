@@ -20,6 +20,7 @@ public class LocationButton : MonoBehaviour
     [Header("Lock UI")]
     public GameObject lockedOverlay;   // padlock icon/dimmer
     public bool disableClickWhenLocked = true;
+    [Range(0f, 1f)] public float lockedAlpha = 0.5f;
 
     [Header("Badges")]
     public GameObject availableBadge;  // optional
@@ -28,6 +29,11 @@ public class LocationButton : MonoBehaviour
     {
         if (lockedOverlay) lockedOverlay.SetActive(isLocked);
         if (button && disableClickWhenLocked) button.interactable = !isLocked;
+
+        // Dim the whole card (name and friend chips too, not just the button's image)
+        var group = GetComponent<CanvasGroup>();
+        if (!group) group = gameObject.AddComponent<CanvasGroup>();
+        group.alpha = isLocked ? lockedAlpha : 1f;
     }
 
     public void SetAvailableBadge(bool on)

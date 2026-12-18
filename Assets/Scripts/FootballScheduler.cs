@@ -76,9 +76,28 @@ public static class FootballScheduler
     // clock and the mascot all follow this.
     public static bool IsGameOpen(int week, int dayPhase)
     {
-        if (week < 1 || dayPhase != 1) return false;
+        return dayPhase == 1 && IsHomeGameDay(week);
+    }
+
+    // Whether this week has an unplayed home game: the Game Day location is visible all day, but
+    // only opens in the afternoon (IsGameOpen).
+    public static bool IsHomeGameDay(int week)
+    {
+        if (week < 1) return false;
         var game = GetThisWeeksGame(week);
         return game != null && game.isHome && !game.played;
+    }
+
+    // Characters who accepted the player's invite to this week's game.
+    public static List<Character> GetAcceptedInvitees()
+    {
+        var invitees = new List<Character>();
+        foreach (Character c in System.Enum.GetValues(typeof(Character)))
+        {
+            if (StatsManager.Get_Boolean_Stat(c.ToString().ToLower() + "_football_invite_accepted"))
+                invitees.Add(c);
+        }
+        return invitees;
     }
 
     public static (int wins, int losses) GetSeasonRecord(int currentWeek = 0)
