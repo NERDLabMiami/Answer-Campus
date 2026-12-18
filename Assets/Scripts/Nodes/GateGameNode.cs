@@ -85,6 +85,15 @@ namespace VNEngine
                     return r.played > 0 && r.winRate >= footballRequirement.threshold;
                 }
 
+                case FootballCheckType.CharacterAtLastGame:
+                    return FootballInvites.WasAtLastGame(footballRequirement.character);
+
+                case FootballCheckType.LastGameWasRival:
+                    return FootballInvites.LastGameWasRival();
+
+                case FootballCheckType.LastGameWasLastWeek:
+                    return FootballInvites.LastGameWasLastWeek();
+
                 default:
                     return true;
             }

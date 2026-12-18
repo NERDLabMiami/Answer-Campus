@@ -7,7 +7,7 @@ public class NodeFootballInvite : Node
 
     public override void Run_Node()
     {
-        StatsManager.Set_Boolean_Stat(character.ToString().ToLower() + "_football_invite_accepted", true);
+        FootballInvites.RecordInvite(character);
         Finish_Node();
     }
 

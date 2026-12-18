@@ -36,10 +36,6 @@ public static class MapAvailability
         public IEnumerable<Location> allSceneLocations = Array.Empty<Location>();
         public IEnumerable<StageRouteIndex> npcRouteIndices = Array.Empty<StageRouteIndex>();
 
-        public Func<int, object> getThisWeeksGame;
-        public Func<object, bool> isHomeGame;
-        public Func<object, bool> gamePlayed;
-
         public IEnumerable<Character> footballInvitees = Array.Empty<Character>();
     }
     // Main entry. Builds a per-location status table using the same logic your Map.Start() applies.
@@ -48,12 +44,7 @@ public static Dictionary<string, Status> Build(Context ctx)
     var result = new Dictionary<string, Status>(StringComparer.Ordinal);
 
     // 0) Football weekly gating — only in afternoon (DayPhase=1)
-    bool footballInteractable = false;
-    if (ctx.getThisWeeksGame != null && ctx.isHomeGame != null && ctx.gamePlayed != null)
-    {
-        var g = ctx.getThisWeeksGame(ctx.currentWeek);
-        footballInteractable = (g != null && ctx.isHomeGame(g) && !ctx.gamePlayed(g) && ctx.dayPhase == 1);
-    }
+    bool footballInteractable = FootballScheduler.IsGameOpen(ctx.currentWeek, ctx.dayPhase);
 
     // --- Build a map from scene key -> displayName/icon from LocationData assets ---
     var displayNameByKey = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -383,9 +374,6 @@ public class Map : MonoBehaviour
         characterPins = characterLocations,
         allSceneLocations = allLocations,
         npcRouteIndices = npcRouteIndices,
-        getThisWeeksGame = FootballScheduler.GetThisWeeksGame,
-        isHomeGame = g => ((FootballGame)g).isHome,
-        gamePlayed = g => ((FootballGame)g).played,
         footballInvitees = invitees
     };
 

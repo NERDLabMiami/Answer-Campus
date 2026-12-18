@@ -28,6 +28,11 @@ public class FMODAudioManager : MonoBehaviour
     private EventReference _savedMusicEvent;
     private bool _hasSavedMusic;
 
+    // A track that plays through once and then gives way to the music it replaced
+    private bool _playingOnce;
+    private EventReference _musicAfterOnce;
+    private EventReference LastingMusic => _playingOnce ? _musicAfterOnce : _currentMusicEvent;
+
     // Conversation music temporarily takes the place of the location's music (soundtrack and drums)
     public enum MusicPhase { Opening, Conflict, Resolution } // order matches the FMOD "Phase" labels
     private const string DrumsParameter = "CharacterDrumSelection";
@@ -84,6 +89,7 @@ public class FMODAudioManager : MonoBehaviour
         if (_currentMusicGuid == evt.Guid && (currentMusic.isValid() || _changingMusic))
             return;
 
+        _playingOnce = false;
         _currentMusicGuid = evt.Guid;
         _currentMusicEvent = evt;
 
@@ -94,6 +100,45 @@ public class FMODAudioManager : MonoBehaviour
         currentMusicCoroutine = StartCoroutine(TransitionToNewMusic(evt, fadeDuration));
     }
 
+    /// Plays a track once in place of the current music, which returns when the track ends
+    /// or EndMusicOnce is called.
+    public void PlayMusicOnce(EventReference evt, float fadeDuration = 1f)
+    {
+        if (evt.IsNull || _inConversationMusic || _currentMusicGuid == evt.Guid) return;
+
+        var resume = LastingMusic;
+        SwitchMusic(evt, fadeDuration);
+        _musicAfterOnce = resume;
+        _playingOnce = true;
+        StartCoroutine(ResumeMusicWhenDone(evt));
+    }
+
+    public void EndMusicOnce(float fadeDuration = 1f)
+    {
+        if (!_playingOnce) return;
+
+        if (_musicAfterOnce.IsNull)
+            FadeOutMusic(fadeDuration);
+        else
+            SwitchMusic(_musicAfterOnce, fadeDuration);
+    }
+
+    private IEnumerator ResumeMusicWhenDone(EventReference evt)
+    {
+        bool started = false;
+        while (_playingOnce && _currentMusicGuid == evt.Guid)
+        {
+            if (!_changingMusic)
+            {
+                var state = PLAYBACK_STATE.STOPPED;
+                bool valid = currentMusic.isValid() && currentMusic.getPlaybackState(out state) == FMOD.RESULT.OK;
+                if (state != PLAYBACK_STATE.STOPPED) started = true;
+                else if (started || !valid) EndMusicOnce(0f);
+            }
+            yield return null;
+        }
+    }
+
     /// Replaces the location's soundtrack and drums with a theme, or, if that theme is already
     /// playing, crossfades to another phase of it. Ambience is left alone.
     public void PlayConversationMusic(EventReference theme, MusicPhase phase, float fadeDuration = 1f)
@@ -102,7 +147,7 @@ public class FMODAudioManager : MonoBehaviour
 
         if (!_inConversationMusic)
         {
-            _locationMusicEvent = _currentMusicEvent;
+            _locationMusicEvent = LastingMusic;
             _inConversationMusic = true;
         }
 
@@ -140,12 +185,13 @@ public class FMODAudioManager : MonoBehaviour
         _locationMusicEvent = default;
         _inConversationMusic = false;
         _changingMusic = false;
+        _playingOnce = false;
         _drumSet = 0;
     }
 
     public void PushMusic(EventReference evt, float fadeDuration = 1f)
     {
-        _savedMusicEvent = _currentMusicEvent;
+        _savedMusicEvent = LastingMusic;
         _hasSavedMusic = true;
         PlayMusic(evt, fadeDuration);
     }

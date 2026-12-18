@@ -347,7 +347,7 @@ MonoBehaviour:
   Path: FMODProject2.03.09/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639331033211686783
+  lastModified: 639331170677271066
   FileSizes:
   - Name: Desktop
     Value: 4970336
@@ -528,13 +528,14 @@ MonoBehaviour:
   - {fileID: -1032629679436390713}
   - {fileID: -6402806589788414236}
   - {fileID: 1243918345280822734}
+  - {fileID: 9115621504983725113}
   EditorParameters: []
   MasterBanks:
   - {fileID: -3252486969619402163}
   StringsBanks:
   - {fileID: 1438610184703079444}
   cacheVersion: 131860
-  cacheTime: 639331033211697842
+  cacheTime: 639331170695302182
   SerializableEventsDict:
   - key: event:/AMB_Outdoors
     index: 0
@@ -570,6 +571,14 @@ MonoBehaviour:
     index: 15
   - key: event:/Study
     index: 16
+  - key: event:/Conversation/Picnic
+    index: 17
+  - key: event:/Conversation/Exploration
+    index: 18
+  - key: event:/Conversation/Adventure
+    index: 19
+  - key: event:/MX_GameDay
+    index: 20
 --- !u!114 &59669392965041854
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -641,7 +650,7 @@ MonoBehaviour:
   Path: FMODProject2.03.09/Build/Desktop/AMB.bank
   Name: AMB
   StudioPath: bank:/AMB
-  lastModified: 639331033210665734
+  lastModified: 639331170676750956
   FileSizes:
   - Name: Desktop
     Value: 6412864
@@ -744,10 +753,10 @@ MonoBehaviour:
   Path: FMODProject2.03.09/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639331033211697842
+  lastModified: 639331170677281246
   FileSizes:
   - Name: Desktop
-    Value: 2084
+    Value: 2122
   Exists: 1
 --- !u!114 &1537494245310959418
 MonoBehaviour:
@@ -1168,10 +1177,10 @@ MonoBehaviour:
   Path: FMODProject2.03.09/Build/Desktop/MX.bank
   Name: MX
   StudioPath: bank:/MX
-  lastModified: 639331033211469435
+  lastModified: 639331170695302182
   FileSizes:
   - Name: Desktop
-    Value: 19818752
+    Value: 20266464
   Exists: 1
 --- !u!114 &8519286237822434307
 MonoBehaviour:
@@ -1227,3 +1236,30 @@ MonoBehaviour:
   - Conflict
   - Resolution
   Exists: 1
+--- !u!114 &9115621504983725113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/MX_GameDay
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/MX_GameDay
+  Guid:
+    Data1: 402593785
+    Data2: 1335939459
+    Data3: 81951111
+    Data4: -724541146
+  Banks:
+  - {fileID: 8302567331537884750}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 33624

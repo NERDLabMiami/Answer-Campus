@@ -388,9 +388,12 @@ public void RefreshFollowers()
     foreach (var entry in characterFollowers)
     {
         if (entry.follower == null) continue;
-        bool invited = StatsManager.Get_Boolean_Stat(entry.character.ToString().ToLower() + "_football_invite_accepted");
+        bool invited = FootballInvites.Accepted(entry.character);
         entry.follower.gameObject.SetActive(invited);
-        if (invited) _activeFollowers.Add(entry.follower);
+        if (!invited) continue;
+        _activeFollowers.Add(entry.follower);
+        FootballInvites.MarkInBleachers(entry.character);
+        FootballInvites.MarkAtGame(entry.character, weekNumber);
     }
 }
 
@@ -862,6 +865,8 @@ private void FinalizeQuarterScore(int totalCombos, int combosMade)
         RecordGameResult(weekNumber, won, homeScore, awayScore);
         StatsManager.Set_Boolean_Stat("LastGame_Won", won);
         StatsManager.Set_Boolean_Stat("JustReturnedFromGame", true);
+        var thisGame = FootballScheduler.GetThisWeeksGame(weekNumber);
+        FootballInvites.RecordLastGame(weekNumber, thisGame != null && thisGame.opponent != null && thisGame.opponent.isRival);
 
         var allGames = FootballScheduler.GetAllGames();
         int lastWeek = 0;

@@ -6,32 +6,41 @@
   <component name="ChangeListManager">
     <list default="true" id="9996ada3-4319-4fb7-8fe3-ae48058a1aa4" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Answer-Campus/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Answer-Campus/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Art/UI/Phone/1x/PlayerResponseBubble.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/UI/Phone/1x/PlayerResponseBubble.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Alarm Clock.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Alarm Clock.controller" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Plugins/FMOD/Cache/Editor/FMODStudioCache.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Plugins/FMOD/Cache/Editor/FMODStudioCache.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/DialogueCanvas - Clean.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/DialogueCanvas - Clean.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Friends/Friend Chip.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Friends/Friend Chip.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Friends/Friend Thread Button.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Friends/Friend Thread Button.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Friends/Map Friend Location.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Friends/Map Friend Location.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/UI/NPC Speech Bubble.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/UI/NPC Speech Bubble.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/UI/Player Response Bubble.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/UI/Player Response Bubble.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/UI/Quick Reply Button.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/UI/Quick Reply Button.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/UI/Smart Phone.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/UI/Smart Phone.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Resources/Stages/Stage Route Index.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Resources/Stages/Stage Route Index.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Locations/Apartment.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Locations/Apartment.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Locations/Dining Hall.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Locations/Dining Hall.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Locations/Home.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Locations/Home.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Locations/Lecture Hall.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Locations/Lecture Hall.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Locations/Library.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Locations/Library.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Main.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Main.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/CharacterFootballRouterNode.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/CharacterFootballRouterNode.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/FMODAudioManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/FMODAudioManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/GameAudioSettings.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/GameAudioSettings.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Menu/Quit.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Menu/Quit.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Phone/FriendChip.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Phone/FriendChip.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Phone/FriendsView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Phone/FriendsView.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Phone/LocationButton.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Phone/LocationButton.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Phone/MapView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Phone/MapView.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/FootballScheduler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/FootballScheduler.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HomeCutsceneController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HomeCutsceneController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HomeObject.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HomeObject.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Map.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Map.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Mini Games/Cheer/CheerGameManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Mini Games/Cheer/CheerGameManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Nodes/GateGameNode.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Nodes/GateGameNode.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Nodes/GateTraitsNode.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Nodes/GateTraitsNode.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Nodes/NodeFootballInvite.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Nodes/NodeFootballInvite.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Phone/Phone.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Phone/Phone.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Phone/TextThreadPanel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Phone/TextThreadPanel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Simulation/AudioMenuChecks.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Simulation/AudioMenuChecks.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Simulation/ConversationDriver.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Simulation/ConversationDriver.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMODProject2.03.09/.cache/buildrecords/Desktop/AMB.br" beforeDir="false" afterPath="$PROJECT_DIR$/FMODProject2.03.09/.cache/buildrecords/Desktop/AMB.br" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMODProject2.03.09/.cache/buildrecords/Desktop/MX.br" beforeDir="false" afterPath="$PROJECT_DIR$/FMODProject2.03.09/.cache/buildrecords/Desktop/MX.br" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMODProject2.03.09/.cache/buildrecords/Desktop/Master.br" beforeDir="false" afterPath="$PROJECT_DIR$/FMODProject2.03.09/.cache/buildrecords/Desktop/Master.br" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMODProject2.03.09/.cache/fsbcache/Desktop/02AD3CA0.fobj" beforeDir="false" afterPath="$PROJECT_DIR$/FMODProject2.03.09/.cache/fsbcache/Desktop/02AD3CA0.fobj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMODProject2.03.09/.cache/fsbcache/Desktop/30718EFE.fobj" beforeDir="false" afterPath="$PROJECT_DIR$/FMODProject2.03.09/.cache/fsbcache/Desktop/30718EFE.fobj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMODProject2.03.09/.cache/fsbcache/Desktop/440C900C.fobj" beforeDir="false" afterPath="$PROJECT_DIR$/FMODProject2.03.09/.cache/fsbcache/Desktop/440C900C.fobj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMODProject2.03.09/.cache/fsbcache/Desktop/7D221854.fobj" beforeDir="false" afterPath="$PROJECT_DIR$/FMODProject2.03.09/.cache/fsbcache/Desktop/7D221854.fobj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMODProject2.03.09/.cache/fsbcache/Desktop/87AA635A.fobj" beforeDir="false" afterPath="$PROJECT_DIR$/FMODProject2.03.09/.cache/fsbcache/Desktop/87AA635A.fobj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMODProject2.03.09/.cache/fsbcache/Desktop/B2740176.fobj" beforeDir="false" afterPath="$PROJECT_DIR$/FMODProject2.03.09/.cache/fsbcache/Desktop/B2740176.fobj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMODProject2.03.09/.cache/fsbcache/Desktop/BB602C6A.fobj" beforeDir="false" afterPath="$PROJECT_DIR$/FMODProject2.03.09/.cache/fsbcache/Desktop/BB602C6A.fobj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMODProject2.03.09/.cache/fsbcache/Desktop/C2563743.fobj" beforeDir="false" afterPath="$PROJECT_DIR$/FMODProject2.03.09/.cache/fsbcache/Desktop/C2563743.fobj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMODProject2.03.09/.cache/fsbcache/Desktop/D5554193.fobj" beforeDir="false" afterPath="$PROJECT_DIR$/FMODProject2.03.09/.cache/fsbcache/Desktop/D5554193.fobj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMODProject2.03.09/.cache/fsbcache/Desktop/E39F73DD.fobj" beforeDir="false" afterPath="$PROJECT_DIR$/FMODProject2.03.09/.cache/fsbcache/Desktop/E39F73DD.fobj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMODProject2.03.09/Build/Desktop/MX.bank" beforeDir="false" afterPath="$PROJECT_DIR$/FMODProject2.03.09/Build/Desktop/MX.bank" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FMODProject2.03.09/Build/Desktop/Master.strings.bank" beforeDir="false" afterPath="$PROJECT_DIR$/FMODProject2.03.09/Build/Desktop/Master.strings.bank" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/fmod_editor.log" beforeDir="false" afterPath="$PROJECT_DIR$/fmod_editor.log" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -59,19 +68,19 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="/Applications/Unity/Hub/Editor/6000.5.8f1/Unity.app/Contents/MacOS/Unity" />

@@ -84,10 +84,7 @@ public class Phone : MonoBehaviour
             characterPins = pins,
             lockableLocationsScene = Array.Empty<Location>(),
             allSceneLocations      = Array.Empty<Location>(),
-            npcRouteIndices        = Resources.LoadAll<StageRouteIndex>(""),
-            getThisWeeksGame = FootballScheduler.GetThisWeeksGame,
-            isHomeGame      = g => ((FootballGame)g).isHome,
-            gamePlayed      = g => ((FootballGame)g).played
+            npcRouteIndices        = Resources.LoadAll<StageRouteIndex>("")
         };
         Debug.Log($"[PHONE] pins: {string.Join(", ", pins.Select(p => $"{p.character}@{p.location}"))}");
         var idxs = Resources.LoadAll<StageRouteIndex>("");

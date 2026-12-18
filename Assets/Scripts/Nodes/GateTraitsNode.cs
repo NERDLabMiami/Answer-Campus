@@ -32,7 +32,10 @@ namespace VNEngine
         None,               // ignore football
         IsWinningRecord,    // wins > losses
         WinsAtLeast,        // wins >= threshold
-        WinRateAtLeast      // wins/played >= threshold (0..1)
+        WinRateAtLeast,     // wins/played >= threshold (0..1)
+        CharacterAtLastGame,// character sat in the bleachers at the last game played
+        LastGameWasRival,   // the last game played was against the rival school
+        LastGameWasLastWeek // it's the week right after the last game played
     }
 
     [System.Serializable]
@@ -40,6 +43,7 @@ namespace VNEngine
     {
         public FootballCheckType check = FootballCheckType.None;
         public float threshold = 0f; // used for WinsAtLeast or WinRateAtLeast
+        public Character character = Character.NONE; // used for CharacterAtLastGame
     }
 
     [System.Serializable]

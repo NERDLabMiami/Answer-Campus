@@ -234,7 +234,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: -85.67001}
+  m_SizeDelta: {x: 0, y: 344}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &2516306
 MonoBehaviour:
@@ -4411,6 +4411,7 @@ RectTransform:
   - {fileID: 770402387}
   - {fileID: 2088279927}
   - {fileID: 1150284322}
+  - {fileID: 458260399}
   - {fileID: 1076467948}
   - {fileID: 1829846293}
   - {fileID: 1985697526}
@@ -4901,13 +4902,14 @@ GameObject:
   - component: {fileID: 458260402}
   - component: {fileID: 458260401}
   - component: {fileID: 458260400}
+  - component: {fileID: 458260404}
   m_Layer: 5
   m_Name: Mascot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &458260399
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4920,11 +4922,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1150284322}
+  m_Father: {fileID: 418399265}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.20000458, y: 140}
+  m_AnchoredPosition: {x: 45, y: 150.16}
   m_SizeDelta: {x: 124.29, y: 214.07}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &458260400
@@ -5039,9 +5041,31 @@ MonoBehaviour:
   interactionCondition: 4
   displayName: Game Time Bobble Head
   disableRatherThanHide: 1
-  interactionButton: {fileID: 0}
+  interactionButton: {fileID: 458260400}
   canvasGroup: {fileID: 418399267}
   dimmedAlpha: 0.4
+--- !u!95 &458260404
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 458260398}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: df148f183ca83475ba8658ecf48e79ba, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &461470768
 GameObject:
   m_ObjectHideFlags: 0
@@ -5511,6 +5535,14 @@ MonoBehaviour:
   classScene: Lecture Hall
   footballScene: Football Stadium
   alarmClockAnimator: {fileID: 1150284328}
+  mascotAnimator: {fileID: 458260404}
+  gameDayMusic:
+    Guid:
+      Data1: 402593785
+      Data2: 1335939459
+      Data3: 81951111
+      Data4: -724541146
+    Path: event:/MX_GameDay
   gameDayModal: {fileID: 885103773}
   gameDayTitleText: {fileID: 1888224203}
   gameDayDescriptionText: {fileID: 2030902877}
@@ -7460,7 +7492,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &719092726
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10926,7 +10958,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -40, y: 102}
+  m_SizeDelta: {x: -10, y: 130}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1070348237
 MonoBehaviour:
@@ -10941,18 +10973,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
   m_Padding:
-    m_Left: 0
-    m_Right: 0
-    m_Top: 0
-    m_Bottom: 0
+    m_Left: 100
+    m_Right: 100
+    m_Top: 20
+    m_Bottom: 20
   m_ChildAlignment: 0
   m_Spacing: 20
   m_ChildForceExpandWidth: 1
   m_ChildForceExpandHeight: 1
   m_ChildControlWidth: 1
   m_ChildControlHeight: 1
-  m_ChildScaleWidth: 0
-  m_ChildScaleHeight: 0
+  m_ChildScaleWidth: 1
+  m_ChildScaleHeight: 1
   m_ReverseArrangement: 0
 --- !u!114 &1070348238
 MonoBehaviour:
@@ -11860,7 +11892,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 127.33334, y: -51}
+  m_AnchoredPosition: {x: 127.333336, y: -51}
   m_SizeDelta: {x: 55, y: 51}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1110224602
@@ -12193,7 +12225,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1111512740}
-  - {fileID: 458260399}
   m_Father: {fileID: 418399265}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -16835,19 +16866,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1713234623}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1678822709}
-        m_TargetAssemblyTypeName: Location, Assembly-CSharp
-        m_MethodName: GoToLocation
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!1 &1731120080
 GameObject:
   m_ObjectHideFlags: 0
@@ -22884,6 +22903,8 @@ MonoBehaviour:
   minSpawnInterval: 3
   maxSpawnInterval: 6
   chanceOfCorrectLetter: 1
+  decoyChance: 0.35
+  guaranteeCorrectAfterMisses: 3
   letterSpeed: 70
   defaultGroupStrikePool: 5
   defaultExamStrikePool: 4

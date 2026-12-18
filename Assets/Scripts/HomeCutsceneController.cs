@@ -52,8 +52,12 @@ public class HomeCutsceneController : MonoBehaviour
     public string footballScene = "Cheer";
 
     [Header("Alarm Clock")]
-    [Tooltip("Animator on the Alarm Clock GameObject. Uses triggers: On (start ringing), Off (stop ringing), GameDay (reveal mascot).")]
+    [Tooltip("Animator on the Alarm Clock GameObject. Its Ringing bool is on in the morning (class) and while the game is open.")]
     public Animator alarmClockAnimator;
+    [Tooltip("Animator on the Mascot GameObject. Its Ringing bool is on while the game is open.")]
+    public Animator mascotAnimator;
+    [Tooltip("Played once, in place of the room's music, when the player is home and the game is open.")]
+    public FMODUnity.EventReference gameDayMusic;
 
     [Header("Game Day Modal")]
     public CanvasGroup gameDayModal;
@@ -260,21 +264,46 @@ public class HomeCutsceneController : MonoBehaviour
             LocationRouter.Go(targetScene);
     }
 
-    // Called by the Alarm Clock HomeObject's interaction button when the player taps the clock.
+    private static bool IsGameOpen() => FootballScheduler.IsGameOpen(
+        Mathf.RoundToInt(StatsManager.Get_Numbered_Stat("Week")),
+        Mathf.RoundToInt(StatsManager.Get_Numbered_Stat("DayPhase")));
+
+    private void SetRinging(bool clock, bool mascot)
+    {
+        Ring(alarmClockAnimator, clock);
+        Ring(mascotAnimator, mascot);
+
+        // The mascot is hidden until it's earned
+        static void Ring(Animator animator, bool on)
+        {
+            if (animator != null && animator.isActiveAndEnabled) animator.SetBool("Ringing", on);
+        }
+    }
+
+    private void SilenceAlarm()
+    {
+        SetRinging(false, false);
+        FMODAudioManager.Instance?.EndMusicOnce();
+    }
+
+    // Called by the Alarm Clock's button: class in the morning, the game on a game day afternoon.
     public void ShowAlarmModal()
     {
+        if (IsGameOpen())
+        {
+            ShowGameDayModal();
+            return;
+        }
         if (alarmModal == null || IsCutscenePlaying) return;
-        alarmClockAnimator?.SetTrigger("Off");
+        SilenceAlarm();
         StartCoroutine(RunAlarmModalPrompt());
     }
 
-    // Called by the Mascot child object's button on game weeks.
+    // Called by the Mascot's button, and by the Alarm Clock's when the game is open.
     public void ShowGameDayModal()
     {
-        if (gameDayModal == null || IsCutscenePlaying) return;
-        if (StatsManager.Get_Numbered_Stat("DayPhase") < 1f) return;
-        int w = Mathf.RoundToInt(StatsManager.Get_Numbered_Stat("Week"));
-        if (FootballScheduler.GetThisWeeksGame(w) == null) return;
+        if (gameDayModal == null || IsCutscenePlaying || !IsGameOpen()) return;
+        SilenceAlarm();
         StartCoroutine(RunGameDayModalPrompt());
     }
 
@@ -294,7 +323,8 @@ public class HomeCutsceneController : MonoBehaviour
         if (gameDayTitleText != null)
             gameDayTitleText.text = $"{game.opponent.mascot} vs. Sentinels";
         if (gameDayDescriptionText != null)
-            gameDayDescriptionText.text = BuildGameDayDescription(game);
+            gameDayDescriptionText.text = BuildGameDayDescription(game) +
+                "\n\nYou can also catch the shuttle to the game from your map.";
 
         goToCheerButton?.onClick.RemoveAllListeners();
         goToCheerButton?.onClick.AddListener(() => _morningChoice = MorningChoice.GoToCheer);
@@ -363,6 +393,7 @@ public class HomeCutsceneController : MonoBehaviour
     private IEnumerator LeaveRoom(string targetScene, string description = null)
     {
         IsCutscenePlaying = true;
+        FMODAudioManager.Instance?.FadeOutMusic(1f);
 
         // Before any flag mutation below, so quit-to-Home can undo them and any partial conversation.
         TakeDepartureSnapshot();
@@ -467,11 +498,9 @@ public class HomeCutsceneController : MonoBehaviour
         PrepareObjectVisibility(isFirstDay, newObjects);
         if (goToClassButton != null) goToClassButton.interactable = false;
 
-        var gameThisWeek = week >= 1 ? FootballScheduler.GetThisWeeksGame(week) : null;
-
         // Returning from class on a game week: advance to Saturday so the arrival overlay
         // and home calendar both show game day immediately.
-        if (dayPhase == 1 && gameThisWeek != null && !gameThisWeek.played)
+        if (FootballScheduler.IsGameOpen(week, dayPhase))
         {
             dayOffset = 5;
             StatsManager.Set_Numbered_Stat("DayOffset", 5f);
@@ -580,21 +609,6 @@ public class HomeCutsceneController : MonoBehaviour
         }
 
         CommitFlags(week, dayOffset, dayPhase);
-
-        if (week >= 1)
-        {
-            // Ensure active before sending a trigger — HomeObject DayTimeOnly condition
-            // deactivates the clock in the afternoon, which also hides the mascot child.
-            if (alarmClockAnimator != null)
-                alarmClockAnimator.gameObject.SetActive(true);
-
-            if (dayPhase == 0)
-                alarmClockAnimator?.SetTrigger("On");                        // morning: prompt class
-            else if (gameThisWeek != null && !gameThisWeek.played)
-                alarmClockAnimator?.SetTrigger("GameDay");                   // afternoon: game day nudge
-            else if (dayPhase == 1)
-                alarmClockAnimator?.SetTrigger("Off");                 // afternoon: no game
-        }
 
         FinishCutscene();
     }
@@ -750,12 +764,20 @@ public class HomeCutsceneController : MonoBehaviour
         int week     = Mathf.RoundToInt(StatsManager.Get_Numbered_Stat("Week"));
 
         // RefreshHomeObjects() may have deactivated the alarm clock via its DayTimeOnly condition.
-        // Re-activate it so the animator state and mascot child remain visible.
+        // Re-activate it so it stays visible.
         if (week >= 1 && alarmClockAnimator != null)
             alarmClockAnimator.gameObject.SetActive(true);
 
+        bool classTime = week >= 1 && dayPhase == 0;
+        bool gameOpen  = FootballScheduler.IsGameOpen(week, dayPhase);
+
+        // goToClassButton is the alarm clock itself
         if (goToClassButton != null)
-            goToClassButton.interactable = week >= 1 && dayPhase == 0;
+            goToClassButton.interactable = classTime || gameOpen;
+
+        SetRinging(classTime || gameOpen, gameOpen);
+        if (gameOpen)
+            FMODAudioManager.Instance?.PlayMusicOnce(gameDayMusic);
     }
 
     // Called by the study mini-game (Solo mode) when it completes from within Home.unity.

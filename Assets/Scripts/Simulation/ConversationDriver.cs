@@ -409,6 +409,15 @@ namespace AnswerCampus.Simulation
                     var r = GetFootballRecordPeek();
                     return r.played > 0 && r.winRate >= req.threshold;
                 }
+                case FootballCheckType.CharacterAtLastGame:
+                    return FootballInvites.WasAtLastGame(req.character);
+
+                case FootballCheckType.LastGameWasRival:
+                    return FootballInvites.LastGameWasRival();
+
+                case FootballCheckType.LastGameWasLastWeek:
+                    return FootballInvites.LastGameWasLastWeek();
+
                 default:
                     return true;
             }

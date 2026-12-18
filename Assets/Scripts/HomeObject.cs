@@ -120,12 +120,9 @@ public class HomeObject : MonoBehaviour
                 return game != null && !game.played;
             }
             case Condition.FootballGameAfternoon:
-            {
-                int week = (int)StatsManager.Get_Numbered_Stat("Week");
-                FootballGame game = FootballScheduler.GetThisWeeksGame(week);
-                return game != null && !game.played
-                    && StatsManager.Get_Numbered_Stat("DayPhase") >= 1f;
-            }
+                return FootballScheduler.IsGameOpen(
+                    Mathf.RoundToInt(StatsManager.Get_Numbered_Stat("Week")),
+                    Mathf.RoundToInt(StatsManager.Get_Numbered_Stat("DayPhase")));
             case Condition.DayTimeOnly:
                 return StatsManager.Get_Numbered_Stat("DayPhase") < 1f;
             case Condition.ClassAttended:

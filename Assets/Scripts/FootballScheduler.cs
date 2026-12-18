@@ -27,6 +27,14 @@ public static class FootballScheduler
         // gamesPlayed scales correctly with when in the season each game occurs.
         var shuffledOpponents = opponents.ToList();
         Shuffle(shuffledOpponents);
+        // The rival is always played, as the last game of the season.
+        int rival = shuffledOpponents.FindIndex(t => t.isRival);
+        if (rival >= 0)
+        {
+            var rivalTeam = shuffledOpponents[rival];
+            shuffledOpponents.RemoveAt(rival);
+            shuffledOpponents.Insert(possibleWeeks.Count - 1, rivalTeam);
+        }
 
         for (int i = 0; i < possibleWeeks.Count; i++)
         {
@@ -62,6 +70,15 @@ public static class FootballScheduler
         if (wrapper?.games == null) return null;
 
         return wrapper.games.Find(g => g.week == currentWeek);
+    }
+
+    // Whether the player can go to this week's game right now: the shuttle on the map, the alarm
+    // clock and the mascot all follow this.
+    public static bool IsGameOpen(int week, int dayPhase)
+    {
+        if (week < 1 || dayPhase != 1) return false;
+        var game = GetThisWeeksGame(week);
+        return game != null && game.isHome && !game.played;
     }
 
     public static (int wins, int losses) GetSeasonRecord(int currentWeek = 0)
