@@ -93,11 +93,13 @@ public static class TextThreads
 
     /// <summary>
     /// The friends list badge: unread messages, plus one if the player has read a message but still
-    /// owes it a reply.
+    /// owes it a reply. The owed reply only counts when the phone lets the player answer (canReply),
+    /// so reading a thread during a conversation clears its badge until the player is back home.
     /// </summary>
-    public static int GetAttentionCount(Character who)
+    public static int GetAttentionCount(Character who, bool canReply = true)
     {
         int count = GetUnreadCount(who);
+        if (!canReply) return count;
         var last = GetVisibleThread(who).LastOrDefault();
         if (last != null && last.unixTime <= GetLastRead(who) && IsAwaitingReply(last)) count++;
         return count;

@@ -30,6 +30,8 @@ namespace AnswerCampus.Simulation
             ReadAll();
             Check(!PhoneIndicator.NeedsAttention(), "a read text doesn't, even while a reply is owed");
             Check(TextThreads.GetAttentionCount(Character.BREANNA) == 1, "the friends list still shows the owed reply");
+            Check(TextThreads.GetAttentionCount(Character.BREANNA, canReply: false) == 0,
+                "a read text can't ask for a reply during a conversation");
 
             var asked = TextThreads.GetVisibleThread(Character.BREANNA)[0];
             TextThreads.SendPlayerResponse(Character.BREANNA, asked, asked.quickReplies[0], out _);

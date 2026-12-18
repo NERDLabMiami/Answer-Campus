@@ -156,6 +156,10 @@ public static class GradeCalculator
         return Mathf.Clamp(gpa, 0f, 4f);
     }
 
+    /// <summary>True once any exam grade is recorded (before that, Grades is only a study estimate).</summary>
+    public static bool HasExamGrade()
+        => StatsManager.Get_Boolean_Stat(MidtermTakenKey) || StatsManager.Get_Boolean_Stat(FinalTakenKey);
+
     public static float RefreshGrades()
     {
         float gpa = ClassGpa();

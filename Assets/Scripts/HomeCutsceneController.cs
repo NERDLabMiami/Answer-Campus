@@ -323,8 +323,8 @@ public class HomeCutsceneController : MonoBehaviour
         if (gameDayTitleText != null)
             gameDayTitleText.text = $"{game.opponent.mascot} vs. Sentinels";
         if (gameDayDescriptionText != null)
-            gameDayDescriptionText.text = BuildGameDayDescription(game) +
-                "\n\nYou can also catch the shuttle to the game from your map.";
+            gameDayDescriptionText.text = BuildGameDayDescription(game, week) +
+                " You can also catch the shuttle to the game from your map.";
 
         goToCheerButton?.onClick.RemoveAllListeners();
         goToCheerButton?.onClick.AddListener(() => _morningChoice = MorningChoice.GoToCheer);
@@ -341,19 +341,109 @@ public class HomeCutsceneController : MonoBehaviour
             yield return StartCoroutine(LeaveRoom(cheerScene));
     }
 
-    private string BuildGameDayDescription(FootballGame game)
+    // The game day modal's text: framing by where the game falls in the season, then momentum from
+    // the last game, then the opponent's record, then who's coming. All the strings live here.
+    private static string BuildGameDayDescription(FootballGame game, int week)
     {
         var opp = game.opponent;
-        if (opp.isRival)
+        var games = FootballScheduler.GetAllGames();
+        games.Sort((a, b) => a.week.CompareTo(b.week));
+        int index = games.FindIndex(g => g.week == game.week);
+        bool opener = index <= 0;
+        bool finale = opp.isRival || index == games.Count - 1;
+        var (ourWins, ourLosses) = FootballScheduler.GetSeasonRecord(week);
+        var lines = new List<string>();
+
+        // A. Framing
+        if (opener)
         {
+            lines.Add($"It's the season opener against the {opp.schoolName} {opp.mascot}. Ready to go?");
+        }
+        else if (finale)
+        {
+            lines.Add(opp.isRival
+                ? $"It's the last game of the season, and it's against our rivals, the {opp.schoolName} {opp.mascot}."
+                : $"It's the last game of the season, against the {opp.schoolName} {opp.mascot}.");
+            if (ourLosses == 0 && ourWins > 0) lines.Add("A perfect season is on the line.");
+            else if (ourWins == 0) lines.Add("One win here would make up for the whole season.");
+            else lines.Add("Beat them and the season ends on a high.");
             if (opp.losses == 0 && opp.wins > 0)
-                return $"The {opp.mascot} have an unbeatable record this season. We have to change that!";
-            return $"The {opp.mascot} are our rivals. No matter what, we have to bring it today!";
+                lines.Add($"The {opp.mascot} haven't lost all season. We have to change that!");
+        }
+        else if (index == games.Count - 2)
+        {
+            lines.Add($"The {opp.schoolName} {opp.mascot} are in town, and there's only one more game after this one.");
         }
 
-        var (ourWins, ourLosses) = FootballScheduler.GetSeasonRecord();
-        return $"The {opp.mascot} are {opp.wins}-{opp.losses} this season. " +
-               $"With our own {ourWins}-{ourLosses} record, this is make or break!";
+        // B. Momentum
+        var last = PreviousGame(games, game.week);
+        if (!opener && last != null)
+        {
+            int streak = Streak(games, game.week, last.won);
+            int margin = Mathf.Abs(last.homeScore - last.awayScore);
+            if (last.won)
+            {
+                if (streak >= 2) lines.Add($"The Sentinels have won {streak} straight.");
+                else if (margin >= 14) lines.Add($"After that {last.homeScore}-{last.awayScore} blowout, the stands should be packed.");
+                else lines.Add($"Coming off a win, the Sentinels are {ourWins}-{ourLosses}.");
+            }
+            else
+            {
+                if (streak >= 2) lines.Add($"{streak} losses in a row. Something has to change.");
+                else if (margin <= 7) lines.Add($"We lost the last one by {margin}. Today we get it back.");
+                else lines.Add($"The Sentinels are {ourWins}-{ourLosses} and need a win.");
+            }
+        }
+
+        // C. Opponent
+        if (!opener && !finale)
+        {
+            if (opp.wins + opp.losses == 0) lines.Add($"Nobody knows much about the {opp.mascot} yet.");
+            else if (opp.losses == 0) lines.Add($"The {opp.mascot} haven't lost yet ({opp.wins}-0).");
+            else if (opp.wins == 0) lines.Add($"The {opp.mascot} haven't won a game yet (0-{opp.losses}).");
+            else if (opp.wins > opp.losses) lines.Add($"The {opp.mascot} come in {opp.wins}-{opp.losses}.");
+            else lines.Add($"The {opp.mascot} are {opp.wins}-{opp.losses}. This one's winnable.");
+        }
+
+        // D. Invitees
+        var invitees = FootballScheduler.GetAcceptedInvitees();
+        if (invitees.Count > 0)
+        {
+            var names = invitees.ConvertAll(Name);
+            string who = names.Count == 1 ? names[0]
+                : string.Join(", ", names.GetRange(0, names.Count - 1)) + " and " + names[names.Count - 1];
+            lines.Add($"{who} {(names.Count == 1 ? "is" : "are")} meeting you there.");
+        }
+
+        return string.Join(" ", lines);
+
+        static FootballGame PreviousGame(List<FootballGame> all, int beforeWeek)
+        {
+            FootballGame prev = null;
+            foreach (var g in all)
+                if (g.week < beforeWeek && g.played) prev = g;
+            return prev;
+        }
+
+        // Consecutive played games before this one with the same result, most recent first.
+        static int Streak(List<FootballGame> all, int beforeWeek, bool won)
+        {
+            int count = 0;
+            for (int i = all.Count - 1; i >= 0; i--)
+            {
+                var g = all[i];
+                if (g.week >= beforeWeek || !g.played) continue;
+                if (g.won != won) break;
+                count++;
+            }
+            return count;
+        }
+
+        static string Name(Character c)
+        {
+            string s = c.ToString().ToLower();
+            return char.ToUpper(s[0]) + s.Substring(1);
+        }
     }
 
     private IEnumerator RunAlarmModalPrompt()

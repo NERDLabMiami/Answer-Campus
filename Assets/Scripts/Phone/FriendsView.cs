@@ -77,7 +77,7 @@ public class FriendsView : MonoBehaviour
 
             if (vm.unreadCount || vm.notificationBubble)
             {
-                int unread = TextThreads.GetAttentionCount(who);
+                int unread = TextThreads.GetAttentionCount(who, threadPanel == null || threadPanel.allowReplies);
                 if (vm.unreadCount) vm.unreadCount.text = unread.ToString();
                 if (vm.notificationBubble) vm.notificationBubble.SetActive(unread > 0);
             }

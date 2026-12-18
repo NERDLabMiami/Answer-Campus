@@ -91,7 +91,7 @@ MonoBehaviour:
   characterImage: {fileID: 6211862154646671330}
   comboSprites:
   - combo: 0
-    sprite: {fileID: 5569915501938608572, guid: 9484babb9689142f59a1aabd4be0509d, type: 3}
+    sprite: {fileID: -9134749772772005679, guid: b72db38625b9a4c04a387a3f7e6501b6, type: 3}
   - combo: 1
     sprite: {fileID: 1499932515426785215, guid: 5cadfc3eedf534d22ae7500c0a6e7a22, type: 3}
   - combo: 2

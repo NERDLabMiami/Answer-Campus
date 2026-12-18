@@ -97,7 +97,7 @@ MonoBehaviour:
   - combo: 2
     sprite: {fileID: 6042752758291499695, guid: 8626878f293e74f4685a8ce1c2b454aa, type: 3}
   - combo: 3
-    sprite: {fileID: -1046592122550619221, guid: 542845180016e4e1195665b766af0687, type: 3}
+    sprite: {fileID: -5886067762565587394, guid: 0abe2d8ee01ff4f6bb52cc6ebcbb08b6, type: 3}
   - combo: 4
     sprite: {fileID: -5358088034232544065, guid: 6649f20da0ee04e028d677eb67381014, type: 3}
   - combo: 5

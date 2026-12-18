@@ -484,7 +484,7 @@ public class FivePositionsGameManager : MonoBehaviour
     private void RefreshExamHud()
     {
         SetText(examUI.notepad.scoreText, score.ToString());
-        SetText(examUI.notepad.scoreCaptionText, "correct");
+        SetText(examUI.notepad.scoreCaptionText, "answered");
         SetText(examUI.notepad.progressText, BuildExamProgressLine());
 
         string letter = GradeCalculator.CurrentExamLetterGrade(strikesUsed, strikePool);
@@ -1247,7 +1247,16 @@ public class FivePositionsGameManager : MonoBehaviour
         {
             Destroy(box);
         }
+        boxVisuals.Clear();
         Destroy(eraser);
+
+        // The placed letters live in the box TMP texts, not in tagged Letter objects;
+        // blank them so the last word doesn't float on screen under the end message.
+        for (int i = 0; i < boxLetterDisplays.Length; i++)
+        {
+            if (boxLetterDisplays[i] != null) boxLetterDisplays[i].text = " ";
+            boxFilled[i] = false;
+        }
     }
 
     public void SetMode(GameMode mode)

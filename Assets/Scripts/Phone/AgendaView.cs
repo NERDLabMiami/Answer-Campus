@@ -116,10 +116,9 @@ public class AgendaView : MonoBehaviour
     {
         InsertHeader("ACADEMIC LIFE");
 
-        float gpa = StatsManager.Get_Numbered_Stat("Grades");
-        bool hasStudied = StatsManager.Get_Numbered_Stat("StudyGameScore") > 0;
-        if (hasStudied || gpa > 0f)
-            InsertInfoRow("GPA", gpa.ToString("F1"));
+        // Before any exam, Grades holds only a study-based estimate (used by trait gates), so hide it.
+        if (GradeCalculator.HasExamGrade())
+            InsertInfoRow("GPA", StatsManager.Get_Numbered_Stat("Grades").ToString("F1"));
 
         bool midtermsCompleted = GameEvents.IsCustomEventCompleted(GameEvents.MidtermsEventId);
         bool finalsCompleted   = GameEvents.IsCustomEventCompleted(GameEvents.FinalsEventId);
